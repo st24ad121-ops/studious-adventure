@@ -1,0 +1,617 @@
+/* ==========================================================================
+   1. 基本スタイル / PCレイアウト (1025px 〜 1439px)
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #f5f5f5;
+  color: #0000FF;
+  font-family: "MS Gothic", monospace;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.brutal-grid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(rgba(0, 0, 255, 0.05) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(0, 0, 255, 0.05) 1px, transparent 1px);
+  background-size: 2.78vw 2.78vw;
+}
+
+/* 戻るボタン */
+.back-btn-box {
+  position: fixed;
+  top: 2.08vw;
+  left: 2.08vw;
+  padding: 0.56vw 1.11vw;
+  border: 0.14vw solid #0000FF;
+  text-decoration: none;
+  color: #0000FF;
+  font-weight: bold;
+  font-size: 1.22vw;
+  font-family: "MS Gothic", monospace;
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+  transition: all 0.2s ease;
+  z-index: 100;
+}
+
+.back-btn-box:hover {
+  background-color: #0000FF;
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+/* メインレイアウト */
+.main-layout {
+  display: grid;
+  grid-template-columns: 1fr 34.72vw;
+  height: 100%;
+  padding: 5.56vw 4.17vw;
+  gap: 4.17vw;
+  align-items: start;
+}
+
+/* 左側：ギャラリーエリア */
+.gallery-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8.33vw;
+}
+
+.image-box {
+  position: relative;
+  width: fit-content;
+  height: fit-content;
+  border: 0.28vw solid #0000FF;
+  padding: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: transform 0.1s ease-out;
+  transform-style: preserve-3d;
+}
+
+.image-box img,
+.image-box video {
+  max-width: 92vh;
+  max-height: 92vh;
+  object-fit: contain;
+  display: block;
+}
+
+/* ビデオコントロール */
+.video-controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 0.69vw;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 999;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.image-box:hover .video-controls,
+.video-controls:hover {
+  opacity: 1;
+}
+
+#video-slider {
+  width: 100%;
+  cursor: pointer;
+  accent-color: #0000FF;
+  height: 0.42vw;
+  min-height: 4px;
+  display: block;
+  position: relative;
+  top: 0.49vw;
+}
+
+.control-row:last-child {
+  margin-top: 1.04vw;
+}
+
+.volume-control {
+  margin-top: 1.04vw;
+  display: flex;
+  align-items: center;
+  gap: 0.69vw;
+  font-size: 0.7vw;
+  font-family: "Helvetica", monospace;
+}
+
+#volume-slider {
+  width: 6.94vw;
+  cursor: pointer;
+  accent-color: #0000FF;
+  height: 0.42vw;
+  min-height: 4px;
+}
+
+/* 右側：作品情報エリア */
+.info-section {
+  padding-top: 1.39vw;
+  margin-top: -1.5vw;
+}
+
+.work-title {
+  font-family: "Yu Mincho", serif;
+  font-size: 3.61vw;
+  margin-bottom: 2.78vw;
+  line-height: 0.9;
+  word-break: break-word;
+}
+
+.info-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2.43vw;
+  font-family: "Helvetica", monospace;
+  color: #0000FF;
+}
+
+.label-item {
+  font-family: "Helvetica", monospace;
+  width: 100%;
+  max-width: 34.72vw;
+  display: flex;
+  gap: 1.74vw;
+  font-size: 1.67vw;
+  color: #0000FF;
+  border-bottom: 0.21vw solid #0000FF;
+  padding-bottom: 1.04vw;
+}
+
+.label-item span {
+  font-weight: 400;
+  width: 9.03vw;
+  font-size: 1vw;
+  opacity: 0.6;
+  color: #0000FF;
+  flex-shrink: 0;
+}
+
+/* DESCRIPTIONエリア */
+.label-desc {
+  width: 100%;
+  max-width: 34.72vw;
+  margin-top: 0.2vw;
+  padding-top: 0.4vw;
+  font-family: "MS Gothic", monospace;
+}
+
+.label-desc span {
+  font-size: 1vw;
+  opacity: 0.6;
+  font-weight: 400;
+  display: inline-block;
+  margin-bottom: 0.5vw;
+  font-family: "Helvetica", monospace;
+}
+
+.label-desc p {
+  font-size: 1.78vw;
+  line-height: 1.6;
+  font-family: "MS Gothic", monospace;
+  font-weight: 100;
+  color: #0000FF;
+  opacity: 0.8;
+  letter-spacing: 0.05em;
+  word-break: break-all;
+}
+
+#tilt-box {
+  transition: opacity 0.3s ease-in-out;
+  opacity: 1;
+}
+
+#tilt-box.fade {
+  opacity: 0;
+}
+
+
+/* ==========================================================================
+   2. タブレット用レイアウト (1024px以下)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  body {
+    height: auto;
+    overflow-y: auto;
+  }
+
+  .brutal-grid-bg {
+    background-size: 20px 20px;
+  }
+
+  .back-btn-box {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding: 6px 12px;
+    font-size: 0.9rem;
+    border-width: 2px;
+  }
+
+  .main-layout {
+    grid-template-columns: 1fr;
+    padding: 80px 24px 40px 24px;
+    gap: 40px;
+    height: auto;
+  }
+
+  .gallery-container {
+    margin-top: 0;
+    width: 100%;
+  }
+
+  .image-box {
+    width: 100%;
+    max-width: 550px;
+    border-width: 3px;
+  }
+
+  .image-box img,
+  .image-box video {
+    max-width: 100%;
+    max-height: 65vh;
+  }
+
+  .video-controls {
+    padding: 10px;
+    opacity: 1;
+  }
+
+  #video-slider {
+    height: 6px;
+    top: 4px;
+  }
+
+  .control-row:last-child {
+    margin-top: 8px;
+  }
+
+  .volume-control {
+    margin-top: 8px;
+    gap: 10px;
+    font-size: 0.75rem;
+  }
+
+  #volume-slider {
+    width: 80px;
+    height: 6px;
+  }
+
+  .info-section {
+    padding-top: 0;
+    margin-top: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .work-title {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+  }
+
+  .info-content {
+    gap: 24px;
+  }
+
+  .label-item,
+  .label-desc {
+    max-width: 100%;
+  }
+
+  .label-item {
+    font-size: 1.1rem;
+    gap: 15px;
+    border-bottom-width: 2px;
+    padding-bottom: 8px;
+  }
+
+  .label-item span {
+    width: 90px;
+    font-size: 0.75rem;
+  }
+
+  .label-desc {
+    margin-top: 0;
+  }
+
+  .label-desc span {
+    font-size: 0.75rem;
+    margin-bottom: 6px;
+  }
+
+  .label-desc p {
+    font-size: 1.1rem;
+    max-width: 100%;
+  }
+}
+
+
+/* ==========================================================================
+   3. 大型モニター用上限キャップ設定 (1440px以上)
+   ========================================================================== */
+@media (min-width: 1440px) {
+  .brutal-grid-bg {
+    background-size: 40px 40px;
+  }
+
+  .back-btn-box {
+    top: 30px;
+    left: 30px;
+    padding: 8px 16px;
+    border-width: 2px;
+    font-size: 1.1rem;
+  }
+
+  .main-layout {
+    grid-template-columns: 1fr 500px;
+    padding: 80px 60px;
+    gap: 60px;
+  }
+
+  .gallery-container {
+    margin-top: 120px;
+  }
+
+  .image-box {
+    border-width: 4px;
+  }
+
+  .video-controls {
+    padding: 10px;
+  }
+
+  #video-slider {
+    height: 6px;
+    top: 7px;
+  }
+
+  .control-row:last-child {
+    margin-top: 15px;
+  }
+
+  .volume-control {
+    margin-top: 15px;
+    gap: 10px;
+    font-size: 0.8rem;
+  }
+
+  #volume-slider {
+    width: 100px;
+    height: 6px;
+  }
+
+  .info-section {
+    padding-top: 20px;
+    margin-top: -25px;
+  }
+
+  .work-title {
+    font-size: 5.2rem;
+    margin-bottom: 40px;
+  }
+
+  .info-content {
+    gap: 35px;
+  }
+
+  .label-item {
+    width: 450px;
+    max-width: 500px;
+    gap: 25px;
+    font-size: 1.5rem;
+    border-bottom-width: 3px;
+    padding-bottom: 15px;
+  }
+
+  .label-item span {
+    width: 130px;
+    font-size: 0.9rem;
+  }
+
+  .label-desc {
+    width: 450px;
+    max-width: 500px;
+    margin-top: 5px;
+  }
+
+  .label-desc span {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+  }
+
+  .label-desc p {
+    font-size: 1.6rem;
+    max-width: 500px;
+  }
+}
+
+
+/* ==========================================================================
+   4. スマートフォン用設定 (767px以下)
+   ========================================================================== */
+@media (max-width: 767px) {
+  html, body {
+    height: auto !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+
+  .main-layout {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: auto !important;
+    min-height: auto !important;
+    padding: 26vw 6vw 12vw !important;
+    gap: 10vw !important;
+  }
+
+  /* バックボタン */
+  .back-btn-box {
+    position: absolute !important;
+    top: 4vw !important;
+    left: 4vw !important;
+    padding: 2vw 4.5vw !important;
+    border-width: 0.5vw !important;
+    font-size: 3vw !important;
+    width: fit-content !important;
+  }
+
+  /* ギャラリー */
+  .gallery-container {
+    margin-top: 0 !important;
+    margin-left: 0 !important;
+    width: 100% !important;
+    gap: 4vw !important;
+  }
+
+  .nav-wrapper {
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  .image-box {
+    width: 100% !important;
+    height: auto !important;
+    justify-content: center !important;
+    border-width: 0.6vw !important;
+  }
+
+  .image-box img,
+  .image-box video {
+    max-width: 100% !important;
+    max-height: 45vh !important;
+    width: auto !important;
+    height: auto !important;
+  }
+
+  /* 動画操作バー */
+  .video-controls {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition: opacity 0.3s ease, visibility 0.3s ease !important;
+    padding: 3vw !important;
+    background: rgba(255, 255, 255, 0.75) !important;
+  }
+
+  .image-box.show-controls .video-controls {
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  #video-slider {
+    height: 2.5vw !important;
+    min-height: 8px !important;
+    top: 0 !important;
+  }
+
+  .control-row:last-child {
+    margin-top: 2vw !important;
+  }
+
+  .volume-control {
+    margin-top: 2vw !important;
+    gap: 3vw !important;
+    font-size: 3.2vw !important;
+  }
+
+  #volume-slider {
+    width: 25vw !important;
+    height: 2.5vw !important;
+    min-height: 8px !important;
+  }
+
+  .nav-arrow {
+    display: none !important;
+  }
+
+  /* サムネイル */
+  .thumbnail-container {
+    width: 100% !important;
+    margin-top: 0 !important;
+    gap: 3vw !important;
+  }
+
+  .thumb {
+    width: 13vw !important;
+    height: 13vw !important;
+    border-width: 0.4vw !important;
+  }
+
+  .thumb.active {
+    border-width: 0.6vw !important;
+  }
+
+  /* 作品情報エリア */
+  .info-section {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  .work-title {
+    font-size: 8.5vw !important;
+    margin-bottom: 6vw !important;
+    line-height: 1.1 !important;
+  }
+
+  .info-content {
+    gap: 5vw !important;
+  }
+
+  .label-item,
+  .label-desc,
+  .label-desc p {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .label-item {
+    gap: 4vw !important;
+    font-size: 4vw !important;
+    border-bottom-width: 0.4vw !important;
+    padding-bottom: 2.5vw !important;
+  }
+
+  .label-item span {
+    width: 22vw !important;
+    font-size: 2.8vw !important;
+  }
+
+  .label-desc {
+    margin-top: 1.5vw !important;
+  }
+
+  .label-desc span {
+    font-size: 2.8vw !important;
+    margin-bottom: 2vw !important;
+    display: inline-block !important;
+  }
+
+  .label-desc p {
+    font-size: 3.8vw !important;
+    line-height: 1.7 !important;
+  }
+}

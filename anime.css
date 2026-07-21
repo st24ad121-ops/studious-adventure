@@ -1,0 +1,147 @@
+/* A */
+.works-title, .about-title, .contact-title {
+    opacity: 0;
+    letter-spacing: 0.6em;
+    filter: blur(20px);
+    white-space: nowrap;
+    transform: scale3d(0.95, 0.95, 1) translate3d(0, 0, 0);
+    will-change: opacity, filter, letter-spacing, transform;
+    transition:
+        opacity 0.25s ease-out,
+        filter 0.3s ease-out,
+        font-weight 0.65s cubic-bezier(0.85, 0, 0.15, 1),
+        letter-spacing 0.7s cubic-bezier(0.95, 0.05, 0.1, 1),
+        transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.works-title.is-visible, .about-title.is-visible, .contact-title.is-visible {
+    opacity: 1;
+    font-weight: 900;
+    letter-spacing: 0em;
+    filter: blur(0px);
+    transform: scale3d(1, 1, 1) translate3d(0, 0, 0);
+}
+
+/*
+   B
+*/
+.works-desc, .about-desc, .contact-desc, .about-sub {
+    opacity: 0;
+    filter: blur(20px);
+
+
+    transform: scale3d(0.95, 0.95, 1) translate3d(0, 0, 0);
+    will-change: opacity, filter, transform;
+
+    transition:
+        opacity 0.25s ease-out,
+        filter 0.3s ease-out,
+        font-weight 0.65s cubic-bezier(0.85, 0, 0.15, 1),
+        transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.works-desc.is-visible, .about-desc.is-visible, .contact-desc.is-visible,.about-sub.is-visible {
+    opacity: 1;
+    filter: blur(0px);
+    transform: scale3d(1, 1, 1) translate3d(0, 0, 0);
+}
+
+/* C */
+.works-line, .about-line, .contact-line, .scrollbar, .scroll-text {
+    opacity: 0;
+    filter: blur(20px);
+    transform: translate3d(0, 0, 0);
+    will-change: opacity, filter;
+    transition:
+        opacity 0.3s ease-out,
+        filter 0.4s ease-out;
+}
+
+.works-line.is-visible, .about-line.is-visible, .about-sub.is-visible,.contact-line.is-visible,
+.scrollbar.is-visible, .scroll-text.is-visible {
+    opacity: 1;
+    filter: blur(0px);
+}
+
+/* D */
+ディレイにかんしての処理
+.works-title { transition-delay: 0.0s; }
+.works-desc  { transition-delay: 0.15s; }
+.works-line  { transition-delay: 0.25s; }
+.scrollbar   { transition-delay: 0.35s; }
+.scroll-text { transition-delay: 0.45s; }
+
+/* --- ABOUTセクション --- */
+.about-title { transition-delay: 0.0s; }
+.about-desc  { transition-delay: 0.15s; }
+.about-line  { transition-delay: 0.25s; }
+.about-sub   { transition-delay:0.50s; }
+
+/* --- CONTACTセクション --- */
+.contact-title { transition-delay: 0.0s; }
+.contact-desc  { transition-delay: 0.15s; }
+.contact-line  { transition-delay: 0.25s; }
+
+/* E*/
+.works-category a, .view-all, .work-card {
+    opacity: 0;
+
+
+    transform: scale3d(0.96, 0.96, 1) translate3d(0, 15px, 0);
+
+
+    content-visibility: auto;
+    contain-intrinsic-size: 0 400px;
+
+
+    will-change: opacity, transform;
+
+
+    transition:
+        opacity 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+        transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.works-category a.is-visible, .view-all.is-visible, .work-card.is-visible {
+    opacity: 1;
+
+    transform: scale3d(1, 1, 1) translate3d(0, 0, 0);
+}
+
+/* ディレイに関して */
+.works-category a { transition-delay: 0.35s; }
+.view-all { transition-delay: 0.45s; }
+.work-card:nth-child(1) { transition-delay: 0.55s; }
+.work-card:nth-child(2) { transition-delay: 0.65s; }
+.work-card:nth-child(3) { transition-delay: 0.75s; }
+.work-card:nth-child(4) { transition-delay: 0.85s; }
+.work-card:nth-child(5) { transition-delay: 0.95s; }
+
+
+
+
+/* タイマーが来るまで、指定した要素はすべて完全に非表示にしておく */
+body.is-hero-animating .hero-copy,
+body.is-hero-animating .first-name,
+body.is-hero-animating .last-name,
+body.is-hero-animating .hero-jp,
+body.is-hero-animating [class*="-design"],
+body.is-hero-animating .photography,
+body.is-hero-animating .animation,
+body.is-hero-animating [class*="-jp"],
+body.is-hero-animating .what-am-i,
+body.is-hero-animating .scroll-guide,
+body.is-hero-animating .scroll-jp,
+body.is-hero-animating .nav-item,
+body.is-hero-animating .logo,
+body.is-hero-animating .logojp {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transition: none !important;
+}
+
+/* 「.fade-in-now」がついた瞬間に表示 */
+body.is-hero-animating .fade-in-now {
+  opacity: 1 !important;
+  visibility: visible !important;
+}

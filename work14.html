@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <title>WORK // Apple DM</title>
+    <link rel="stylesheet" href="work14.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="images/loglogo.png" type="image/svg+xml">
+</head>
+<body>
+    <div class="brutal-grid-bg"></div>
+
+    <!-- 戻るボタン -->
+    <a href="works.html#work14.html" class="back-btn-box">← ALL</a>
+
+    <main class="main-layout">
+        <!-- 左側：ギャラリー -->
+        <section class="gallery-container">
+            <div class="nav-wrapper">
+                <!-- <button class="nav-arrow left" onclick="changeImageByStep(-1)">＜</button> -->
+                <div class="image-box" id="tilt-box">
+                    <img id="main-image" src="images/apple.png" alt="作品画像" class="tyousei">
+                </div>
+                <!-- <button class="nav-arrow right" onclick="changeImageByStep(1)">＞</button> -->
+            </div>
+
+            <!-- <div class="thumbnail-container">
+                <img src="images/mcd.png" onclick="changeImage('images/mcd.png', 0)" class="thumb active">
+            </div> -->
+        </section>
+
+        <!-- 右側：作品解説 -->
+        <section class="info-section">
+            <h1 class="work-title">Apple<br>Polisher展 <br>DM</h1>
+            <div class="info-content">
+                <div class="label-item"><span>PROJECT</span> 個人制作</div>
+                <div class="label-item"><span>CATEGORY</span> GRAPHIC DESIGN</div>
+                <div class="label-item"><span>TOOL</span> Procreate / Illustrator</div>
+
+
+                <div class="label-desc">
+                    <span class="description">DESCRIPTION</span>
+                    <p>友人の展示会のために書いたDMのデザイン。エッシャー的な要素とキャッチーさをテーマに制作した。</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const images = ['images/apple.png'];
+        let currentIndex = 0;
+
+        function changeImage(src, index) {
+            document.getElementById('main-image').src = src;
+            currentIndex = index;
+            document.querySelectorAll('.thumb').forEach((t, i) => t.classList.toggle('active', i === currentIndex));
+        }
+
+        function changeImageByStep(step) {
+            currentIndex = (currentIndex + step + images.length) % images.length;
+            changeImage(images[currentIndex], currentIndex);
+        }
+
+        const box = document.getElementById('tilt-box');
+        box.addEventListener('mousemove', (e) => {
+            const { left, top, width, height } = box.getBoundingClientRect();
+            const x = ((e.clientX - left) / width - 0.5) * 5;
+            const y = ((e.clientY - top) / height - 0.5) * -5;
+            box.style.transform = `perspective(1000px) rotateY(${x}deg) rotateX(${y}deg)`;
+        });
+        box.addEventListener('mouseleave', () => box.style.transform = `perspective(1000px) rotateY(0deg) rotateX(0deg)`);
+    </script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <title>WORK //PHOTO1</title>
+    <link rel="stylesheet" href="work3.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="images/loglogo.png" type="image/svg+xml">
+</head>
+<body>
+    <div class="brutal-grid-bg"></div>
+
+    <!-- 戻るボタン -->
+  <a href="works.html#work3.html" class="back-btn-box">← ALL</a>
+
+    <main class="main-layout">
+        <!-- 左側：ギャラリー -->
+        <section class="gallery-container">
+            <div class="nav-wrapper">
+                <button class="nav-arrow left" onclick="changeImageByStep(-1)">＜</button>
+                <div class="image-box" id="tilt-box">
+                    <img id="main-image" src="images/sya.png" alt="作品画像">
+                </div>
+                <button class="nav-arrow right" onclick="changeImageByStep(1)">＞</button>
+            </div>
+
+            <div class="thumbnail-container">
+                <img src="images/sya.png" onclick="changeImage('images/sya.png', 0)" class="thumb active">
+                <img src="images/sya2.png" onclick="changeImage('images/sya2.png', 1)" class="thumb">
+                <img src="images/sya3.png" onclick="changeImage('images/sya3.png', 2)" class="thumb">
+                <img src="images/sya4.png" onclick="changeImage('images/sya4.png', 3)" class="thumb">
+                <img src="images/sya5.png" onclick="changeImage('images/sya5.png', 4)" class="thumb">
+            </div>
+        </section>
+
+        <!-- 右側：作品解説 -->
+        <section class="info-section">
+            <h1 class="work-title">面影</h1>
+            <div class="info-content">
+                <div class="label-item"><span>PROJECT</span> Degital photo </div>
+                <div class="label-item"><span>CATEGORY</span> photography</div>
+                <div class="label-item"><span>TOOL</span> nikonD5600 / nikonD720</div>
+                <div class="label-desc">
+                    <span>DESCRIPTION</span>
+                    <p>光と影に注目して撮影した写真組。駅を写真の舞台として選び、私がずっと探している何かを撮影、もしくは近づこうとした作品。
+                    。</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const images = ['images/sya.png', 'images/sya2.png', 'images/sya3.png', 'images/sya4.png', 'images/sya5.png'];
+        let currentIndex = 0;
+
+        function changeImage(src, index) {
+            const img = document.getElementById('main-image');
+            const box = document.getElementById('tilt-box');
+
+            //ボックス全体（画像＋枠線）を透明にする
+            box.classList.add('fade');
+
+            // 2. 0.3秒待ってから画像を差し替える
+            setTimeout(() => {
+                img.src = src;
+                currentIndex = index;
+
+                if (src === "images/sya.png") {
+                    img.classList.add("vertical");
+                } else {
+                    img.classList.remove("vertical");
+                }
+
+                // サムネの更新
+                document.querySelectorAll('.thumb').forEach((t, i) =>
+                    t.classList.toggle('active', i === currentIndex)
+                );
+
+                // 差し替えが終わったら透明を解除
+                box.classList.remove('fade');
+
+            }, 300);
+        }
+
+        function changeImageByStep(step) {
+            currentIndex = (currentIndex + step + images.length) % images.length;
+            changeImage(images[currentIndex], currentIndex);
+        }
+
+        const box = document.getElementById('tilt-box');
+        box.addEventListener('mousemove', (e) => {
+            const { left, top, width, height } = box.getBoundingClientRect();
+            const x = ((e.clientX - left) / width - 0.5) * 5;
+            const y = ((e.clientY - top) / height - 0.5) * -5;
+            box.style.transform = `perspective(1000px) rotateY(${x}deg) rotateX(${y}deg)`;
+
+
+        });
+        box.addEventListener('mouseleave', () => box.style.transform = `perspective(1000px) rotateY(0deg) rotateX(0deg)`);
+
+
+        document.addEventListener("keydown", (e) => {
+            // if (e.repeat) return;
+
+            if (e.key === "ArrowRight") {
+                changeImageByStep(1);
+            }
+
+            if (e.key === "ArrowLeft") {
+                changeImageByStep(-1);
+            }
+        });
+
+
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <title>WORK // Analog photo</title>
+    <link rel="stylesheet" href="work13.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="images/loglogo.png" type="image/svg+xml">
+</head>
+<body>
+    <div class="brutal-grid-bg"></div>
+
+  <a href="works.html#work13.html" class="back-btn-box">← ALL</a>
+
+
+    <main class="main-layout">
+        <!-- 左側：ギャラリー -->
+        <section class="gallery-container">
+            <div class="nav-wrapper">
+                <button class="nav-arrow left" onclick="changeImageByStep(-1)">＜</button>
+                <div class="image-box" id="tilt-box">
+                    <img id="main-image" src="images/aimai2.png" alt="作品画像" class="vertical">
+              </div>
+                <button class="nav-arrow right" onclick="changeImageByStep(1)">＞</button>
+            </div>
+
+            <div class="thumbnail-container">
+                <img src="images/aimai2.png" onclick="changeImage('images/aimai2.png', 1)" class="thumb">
+                <img src="images/aimai3.png" onclick="changeImage('images/aimai3.png', 2)" class="thumb active">
+                <img src="images/aimai1.png" onclick="changeImage('images/aimai1.png', 3)" class="thumb active">
+            </div>
+
+        </section>
+
+        <!-- 右側：作品解説 -->
+        <section class="info-section">
+            <h1 class="work-title">面影</h1>
+            <div class="info-content">
+                <div class="label-item"><span>PROJECT</span> Analog photo</div>
+                <div class="label-item"><span>CATEGORY</span>Photo</div>
+                <div class="label-item"><span>TOOL</span> Film camera</div>
+                <div class="label-desc">
+                    <span>DESCRIPTION</span>
+                    <p>光と影、その不安定さに着目して撮影した写真組作品。
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const images = ['images/aimai2.png', 'images/aimai3.png', 'images/aimai1.png'];
+        let currentIndex = 0;
+
+        function changeImage(src, index) {
+            const img = document.getElementById('main-image');
+            const box = document.getElementById('tilt-box');
+
+            //ボックス全体（画像＋枠線）を透明にする
+            box.classList.add('fade');
+
+            // 2. 0.3秒待ってから画像を差し替える
+            setTimeout(() => {
+                img.src = src;
+                currentIndex = index;
+
+                if (src === "images/aimai2.png") {
+                    img.classList.add("vertical");
+                } else {
+                    img.classList.remove("vertical");
+                }
+
+                // サムネの更新
+                document.querySelectorAll('.thumb').forEach((t, i) =>
+                    t.classList.toggle('active', i === currentIndex)
+                );
+
+                // 差し替えが終わったら透明を解除
+                box.classList.remove('fade');
+
+            }, 300);
+        }
+
+        function changeImageByStep(step) {
+            currentIndex = (currentIndex + step + images.length) % images.length;
+            changeImage(images[currentIndex], currentIndex);
+        }
+
+        const box = document.getElementById('tilt-box');
+        box.addEventListener('mousemove', (e) => {
+            const { left, top, width, height } = box.getBoundingClientRect();
+            const x = ((e.clientX - left) / width - 0.5) * 5;
+            const y = ((e.clientY - top) / height - 0.5) * -5;
+            box.style.transform = `perspective(1000px) rotateY(${x}deg) rotateX(${y}deg)`;
+        });
+        box.addEventListener('mouseleave', () => box.style.transform = `perspective(1000px) rotateY(0deg) rotateX(0deg)`);
+
+        document.addEventListener("keydown", (e) => {
+            // if (e.repeat) return;
+
+            if (e.key === "ArrowRight") {
+                changeImageByStep(1);
+            }
+
+            if (e.key === "ArrowLeft") {
+                changeImageByStep(-1);
+            }
+        });
+    </script>
+</body>
+</html>

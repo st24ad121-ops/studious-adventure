@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <title>WORK // SUMINAGASHI</title>
+    <link rel="stylesheet" href="work2.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="images/loglogo.png" type="image/svg+xml">
+</head>
+<body>
+    <div class="brutal-grid-bg"></div>
+
+    <!-- 戻るボタン -->
+  <a href="works.html#work9.html" class="back-btn-box">← ALL</a>
+
+    <main class="main-layout">
+        <!-- 左側：ギャラリー -->
+        <section class="gallery-container">
+            <div class="nav-wrapper">
+                <!-- <button class="nav-arrow left" onclick="changeImageByStep(-1)">＜</button> -->
+                <div class="image-box" id="tilt-box">
+                    <img id="main-image" src="images/enjoy.png" alt="作品画像">
+                </div>
+                <!-- <button class="nav-arrow right" onclick="changeImageByStep(1)">＞</button> -->
+            </div>
+
+            <!-- <div class="thumbnail-container">
+                <img src="images/mcd.png" onclick="changeImage('images/mcd.png', 0)" class="thumb active">
+
+            </div> -->
+        </section>
+
+        <!--作品解説 -->
+        <section class="info-section">
+            <h1 class="work-title">墨流し</h1>
+            <div class="info-content">
+                <div class="label-item"><span>PROJECT</span> エンヴィジョニング</div>
+                <div class="label-item"><span>CATEGORY</span> GRAPHIC DESIGN</div>
+                <div class="label-item"><span>TOOL</span> アクリルガッシュ、B3パネル</div>
+                <div class="label-desc">
+                    <span>DESCRIPTION</span>
+                    <p>日本の伝統的な染め方である墨流しの手段を六つの段階に分けて視覚的に表現した作品。</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const images = ['images/enjoy.png'];
+        let currentIndex = 0;
+
+        function changeImage(src, index) {
+            const img = document.getElementById('main-image');
+            const box = document.getElementById('tilt-box');
+
+            //ボックス全体（画像＋枠線）を透明にする
+            box.classList.add('fade');
+
+            // 2. 0.3秒待ってから画像を差し替える
+            setTimeout(() => {
+                img.src = src;
+                currentIndex = index;
+
+                if (src === "images/enjoy.png") {
+                    img.classList.add("vertical");
+                } else {
+                    img.classList.remove("vertical");
+                }
+
+                // サムネの更新
+                document.querySelectorAll('.thumb').forEach((t, i) =>
+                    t.classList.toggle('active', i === currentIndex)
+                );
+
+                // 差し替えが終わったら透明を解除
+                box.classList.remove('fade');
+
+            }, 300);
+        }
+
+        function changeImageByStep(step) {
+            currentIndex = (currentIndex + step + images.length) % images.length;
+            changeImage(images[currentIndex], currentIndex);
+        }
+
+        const box = document.getElementById('tilt-box');
+        box.addEventListener('mousemove', (e) => {
+            const { left, top, width, height } = box.getBoundingClientRect();
+            const x = ((e.clientX - left) / width - 0.5) * 5;
+            const y = ((e.clientY - top) / height - 0.5) * -5;
+            box.style.transform = `perspective(1000px) rotateY(${x}deg) rotateX(${y}deg)`;
+        });
+        box.addEventListener('mouseleave', () => box.style.transform = `perspective(1000px) rotateY(0deg) rotateX(0deg)`);
+    </script>
+</body>
+</html>

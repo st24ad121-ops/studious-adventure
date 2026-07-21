@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Secret Game</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+      <link rel="icon" href="images/gamelogo.svg" type="image/svg+xml">
+      <link rel="stylesheet" href="game.css">
+    <style>
+        html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden; display: flex; justify-content: center; align-items: center; touch-action: none; }
+        .crt-container { position: relative; width: 100vw; height: 100vh; overflow: hidden; transition: background 0.2s, filter 0.05s; background: #0000FF; animation: flicker 0.15s infinite; }
+        .crt-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), radial-gradient(circle, rgba(0,0,0,0) 60%, rgba(0,0,0,0.8) 120%); background-size: 100% 4px, 100% 100%; pointer-events: none; z-index: 100; opacity: 0.6; }
+        #gameCanvas { display: block; width: 100%; height: 100%; cursor: none; filter: contrast(1.4) brightness(1.7) saturate(1.5) blur(0.5px); image-rendering: pixelated; }
+        .ui { position: absolute; top: 20px; left: 40px; color: #fff; font-family: 'Press Start 2P', cursive; font-size: 16px; z-index: 20; pointer-events: none; text-shadow: 2px 2px #000; }
+        #bombUI { position: absolute; bottom: 20px; right: 40px; color: #fff; font-family: 'Press Start 2P', cursive; text-align: right; z-index: 20; pointer-events: none; width: 200px;}
+        #bombGaugeContainer { width: 100%; height: 20px; background: #333; border: 4px solid white; margin-top: 10px; position: relative; box-sizing: content-box;}
+        #bombGaugeFill { height: 100%; background: #00FF00; width: 0%; transition: width 0.1s linear; }
+        #bombReadyText { display: none; color: #fff; font-size: 12px; margin-top: 5px; text-shadow: 2px 2px #000; animation: blink 0.5s infinite; }
+        .menu-screen { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 90; display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; font-family: 'Press Start 2P', cursive; background: #0000FF; text-align: center; box-sizing: border-box; padding: 20px; overflow-y: auto; }
+        .menu-screen h1 { font-size: 48px; letter-spacing: 4px; text-shadow: 8px 8px #000; margin-bottom: 10px; }
+        .menu-screen button { background: transparent; border: 4px solid white; color: white; padding: 10px 20px; font-size: 16px; cursor: pointer; font-family: 'Press Start 2P', cursive; text-shadow: 2px 2px #000; box-shadow: 6px 6px #000; margin: 8px; transition: 0.1s; width: 280px; max-width: 90%; }
+        .menu-screen button:hover { background: white; color: #0000FF; }
+        #equipStatus { font-size: 14px; color: #ff0; margin-bottom: 5px; }
+        #skinStatus { font-size: 14px; margin-bottom: 15px; color: #0ff; }
+        #previewCanvas { border: 4px solid white; background: #0000FF; margin-bottom: 15px; }
+        @keyframes flicker { 0% { opacity: 0.97; } 50% { opacity: 1; } 100% { opacity: 0.98; } }
+        @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    </style>
+</head>
+<body>
+<div class="crt-container" id="crtContainer">
+    <div class="crt-overlay"></div>
+    <div id="startScreen" class="menu-screen">
+        <h1>WELCOME!!SAKU.</h1>
+        <canvas id="previewCanvas" width="100" height="100"></canvas>
+        <div id="equipStatus">EQUIPPED: BIT</div>
+        <div id="skinStatus">SKIN: DEFAULT</div>
+        <div id="mainMenu">
+            <button onclick="showMenu('difficultyMenu')">PLAY</button>
+            <button onclick="showMenu('abilityMenu')">ABILITY</button>
+            <button onclick="showMenu('skinMenu')">SKIN</button>
+            <a href="javascript:history.back();" class="back-btn-box">
+                <img
+                    src="images/game.png">
+                    <p>Back</p>
+            </a>
+        </div>
+        <div id="difficultyMenu" style="display: none; flex-direction: column; align-items: center;">
+            <button onclick="startGame('EASY')">PLAY (EASY)</button>
+            <button onclick="startGame('NORMAL')">PLAY (NORMAL)</button>
+            <button onclick="startGame('HARD')">PLAY (HARD)</button>
+            <button style="border-color: #ff5555;" onclick="showMenu('mainMenu')">BACK</button>
+            <a href="javascript:history.back();" class="back-btn-box">
+                <img
+                    src="images/game.png">
+                    <p>Back</p>
+            </a>
+        </div>
+        <div id="abilityMenu" style="display: none; flex-direction: column; align-items: center;">
+            <button onclick="selectEquip('BOMB')">BOMB</button>
+            <button onclick="selectEquip('SLOW')">SLOW</button>
+            <!-- <button onclick="selectEquip('BIT')">BIT</button> -->
+            <button onclick="selectEquip('SHIELD')">SHIELD</button>
+            <button onclick="selectEquip('LASER')">LASER</button>
+            <button style="border-color: #ff5555;" onclick="showMenu('mainMenu')">BACK</button>
+            <a href="javascript:history.back();" class="back-btn-box">
+                <img
+                    src="images/game.png">
+                    <p>Back</p>
+            </a>
+        </div>
+        <div id="skinMenu" style="display: none; flex-direction: column; align-items: center;">
+            <button onclick="selectSkin('DEFAULT', 'white', 'DEFAULT')">DEFAULT</button>
+            <button onclick="selectSkin('CAT', '#aaaaaa', 'cat')">CAT</button>
+            <button onclick="selectSkin('WOLF', '#888888', 'wolf')">WOLF</button>
+            <button onclick="selectSkin('FOX', '#ff9933', 'fox')">FOX</button>
+            <button onclick="selectSkin('GHOST', '#ffffff', 'ghost')">GHOST</button>
+            <button onclick="selectSkin('ROBOT', '#cccccc', 'robot')">ROBOT</button>
+            <button onclick="selectSkin('FERRET', '#d6b38a', 'ferret')">FERRET</button>
+            <button onclick="selectSkin('HUSKY', '#c8c8c8', 'husky')">HUSKY</button>
+            <button style="border-color: #ff5555;" onclick="showMenu('mainMenu')">BACK</button>
+
+
+            <a href="javascript:history.back();" class="back-btn-box">
+                <img
+                    src="images/game.png">
+                    <p>Back</p>
+            </a>
+        </div>
+    </div>
+    <div id="gameOverScreen" class="menu-screen" style="display: none;"><h1>GAME OVER.</h1><button onclick="location.reload()">RE:ENJOY</button>  <a href="index.html" class="back-btn-box">
+          <img
+              src="images/game.png">
+              <p>portfolio</p>
+      </a></div>
+    <div id="clearScreen" class="menu-screen" style="display: none;"><h1>THANK YOU FOR PLAYING!</h1><button onclick="location.reload()">RE:ENJOY</button>  <a href="index.html" class="back-btn-box">
+          <img
+              src="images/game.png">
+              <p>portfolio</p>
+      </a></div>
+    <div id="bossHpBar" style="position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: 400px; height: 30px; background: #333; border: 4px solid white; z-index: 25; display: none;"><div id="bossHpFill" style="height: 100%; background: #ff0000; width: 100%;"></div></div>
+    <div class="ui">HP: <span id="lives">❤ ❤ ❤</span><br>TIME: <span id="time">30</span><br>NEXT BOSS: <span id="rem">30</span> PWR:<span id="pwr">0</span><br>MODE: <span id="modeDisp">---</span></div>
+    <div id="bombUI">
+        <span id="typeDisp">---</span>: <span id="bombs">0</span>/3
+        <div id="bombGaugeContainer"><div id="bombGaugeFill"></div></div>
+        <div id="bombReadyText">CLICK TO ACTION!!</div>
+    </div>
+    <canvas id="gameCanvas"></canvas>
+</div>
+
+<script>
+    let selectedMode = localStorage.getItem('sg_equip') || 'BIT';
+    let difficulty = 'NORMAL';
+    let savedSkin = localStorage.getItem('sg_skin');
+    let selectedSkin = savedSkin ? JSON.parse(savedSkin) : { name: 'DEFAULT', color: 'white', type: 'DEFAULT' };
+
+    const pSize = 34;
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    const pCanvas = document.getElementById("previewCanvas");
+    const pCtx = pCanvas.getContext("2d");
+    const crtContainer = document.getElementById("crtContainer");
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+
+    function drawCharacter(context, x, y, size, s, status = 'normal') {
+    context.save();
+    context.translate(x, y);
+
+    // ===== 無敵時間中は点滅 =====
+    if (
+        context === ctx &&
+        p.invincible > 0 &&
+        Math.floor(p.invincible / 4) % 2 === 0
+    ) {
+        context.restore();
+        return;
+    }
+
+        if (s.type === 'ghost') {
+            // 上から下へのグラデーションを作成
+            let gradient = context.createLinearGradient(0, -size/2, 0, size/2);
+            gradient.addColorStop(0, "white");
+            gradient.addColorStop(0.6, "white");     // ★ 白の範囲を60%まで広げる
+            gradient.addColorStop(1, "transparent");
+
+            context.globalAlpha = 0.8;
+
+            context.fillStyle = gradient;
+            context.beginPath();
+            context.arc(0, -size/8, size/2, Math.PI, 0); // 頭部（半円）
+            context.lineTo(size/2, size/2);              // 右側面
+
+            // 裾を波打たせる処理
+            const waveCount = 5;
+            const waveAmplitude = size / 10;
+            const xStep = size / waveCount;
+            for (let i = 1; i <= waveCount; i++) {
+                const cx = size/2 - (i - 0.5) * xStep;
+                const cy = size/2 + (i % 2 === 0 ? 1 : -1) * waveAmplitude;
+                const ex = size/2 - i * xStep;
+                const ey = size/2;
+                context.quadraticCurveTo(cx, cy, ex, ey);
+            }
+            context.closePath();
+            context.fill();
+        }
+
+
+
+        else {
+            context.fillStyle = s.color;
+            if (s.type === 'robot') {
+                // 首の関節（ダークグレー）
+                context.fillStyle = "#333";
+                context.fillRect(-size/6, -size/8, size/3, size/4);
+
+                // 腕（両サイドのアーム）
+                context.fillStyle = "#888";
+                context.fillRect(-size/2 - 6, 0, 6, size*0.4); // 左腕
+                context.fillRect(size/2, 0, 6, size*0.4);     // 右腕
+
+                // 体（メインボディ）
+                context.fillStyle = s.color;
+                context.fillRect(-size/2, -size/16, size, size*0.6);
+
+                // 胸のコンソールパネル
+                context.fillStyle = "#222";
+                context.fillRect(-size/3, size/8, size*0.66, size/3.5);
+
+                // 胸のボタン / ランプ
+                context.fillStyle = "#ff3333"; // 赤ボタン
+                context.fillRect(-size/4, size/6, size/6, size/8);
+                context.fillStyle = "#33ccff"; // 青ボタン
+                context.fillRect(-size/16, size/6, size/6, size/8);
+                context.fillStyle = "#ffcc00"; // 黄色ボタン
+                context.fillRect(size/8, size/6, size/6, size/8);
+
+                // 頭
+                context.fillStyle = s.color;
+                context.fillRect(-size/2.2, -size/2, size*0.9, size*0.45);
+
+                // サイバーなバイザー（目）
+                context.fillStyle = "#00ffcc"; // ネオンシアン
+                context.shadowColor = "#00ffcc";
+                context.shadowBlur = 5; // 光るエフェクト
+                context.fillRect(-size/3, -size/2 + size/8, size*0.66, size/6);
+                context.shadowBlur = 0; // シャドウをリセット
+
+                // アンテナの棒
+                context.fillStyle = "#666";
+                context.fillRect(-size/16, -size/2 - 10, size/8, 10);
+
+                // アンテナの先端のランプ
+                context.fillStyle = "#ff0000";
+                context.beginPath();
+                context.arc(0, -size/2 - 12, 3, 0, Math.PI * 2);
+                context.fill();
+            }
+            else if (s.type === 'cat') {
+                // 耳
+                context.beginPath(); context.moveTo(-size/2, 0); context.lineTo(-size/2, -size/2); context.lineTo(-size/6, 0);
+                context.moveTo(size/2, 0); context.lineTo(size/2, -size/2); context.lineTo(size/6, 0); context.fill();
+                // 体
+                context.fillRect(-size/2, 0, size, size*0.6);
+                // 模様
+                context.fillStyle = "#555";
+                context.fillRect(-size/3, 0, size/2, size/8);
+                context.fillRect(size/6, size/4, size/4, size/8);
+                // 目と瞳
+                context.fillStyle = "#ffcc00";
+                context.fillRect(-size/3, size/8 + 2, size/5, size/5);
+                context.fillRect(size/6, size/8 + 2, size/5, size/5);
+                context.fillStyle = "#000";
+                context.fillRect(-size/3 + size/10 - 1, size/8 + 2, 2, size/5);
+                context.fillRect(size/6 + size/10 - 1, size/8 + 2, 2, size/5);
+                // お髭
+                context.strokeStyle = "white"; context.lineWidth = 1;
+                context.beginPath(); context.moveTo(-size/2, size/4); context.lineTo(-size/2-5, size/4-5);
+                context.moveTo(-size/2, size/4+5); context.lineTo(-size/2-6, size/4+5);
+                context.moveTo(size/2, size/4); context.lineTo(size/2+5, size/4-5);
+                context.moveTo(size/2, size/4+5); context.lineTo(size/2+6, size/4+5);
+                context.stroke();
+            }
+            else if (s.type === 'wolf') {
+                // 尻尾（よりワイルドで毛羽立ったダイナミックな尻尾）
+                context.fillStyle = s.color;
+                context.beginPath();
+                context.moveTo(size/2, 0);
+                context.quadraticCurveTo(size*1.3, -size/2, size*1.1, size/4);
+                context.quadraticCurveTo(size*0.8, size*0.6, size/3, size/4);
+                context.fill();
+
+                // 耳（より鋭く尖らせる）
+                context.beginPath();
+                context.moveTo(-size/2, -size/4); context.lineTo(-size/2.5, -size/2-12); context.lineTo(-size/8, -size/4);
+                context.moveTo(size/2, -size/4); context.lineTo(size/2.5, -size/2-12); context.lineTo(size/8, -size/4);
+                context.fill();
+
+                // インナーイヤー
+                context.fillStyle = "#555";
+                context.beginPath();
+                context.moveTo(-size/2.2, -size/4); context.lineTo(-size/2.5, -size/2-8); context.lineTo(-size/5, -size/4);
+                context.moveTo(size/2.2, -size/4); context.lineTo(size/2.5, -size/2-8); context.lineTo(size/5, -size/4);
+                context.fill();
+
+                // 体のベース
+                context.fillStyle = s.color;
+                context.fillRect(-size/2, -size/4, size, size*0.7);
+
+                // 頬の毛（ワイルドなシルエットを演出）
+                context.beginPath();
+                context.moveTo(-size/2, -size/8); context.lineTo(-size/2-8, size/16); context.lineTo(-size/2, size/4);
+                context.moveTo(size/2, -size/8); context.lineTo(size/2+8, size/16); context.lineTo(size/2, size/4);
+                context.fill();
+
+                // 胸元の毛（少し明るい色で立体感）
+                context.fillStyle = "rgba(255, 255, 255, 0.3)";
+                context.beginPath();
+                context.moveTo(-size/2.5, size/4); context.lineTo(size/2.5, size/4); context.lineTo(0, size*0.6); context.fill();
+
+                // 鼻面（シャープなマズル）
+                context.fillStyle = "#eee";
+                context.beginPath();
+                context.moveTo(-size/4, size/8); context.lineTo(size/4, size/8);
+                context.lineTo(size/6, size/2); context.lineTo(-size/6, size/2);
+                context.fill();
+
+                // 鼻
+                context.fillStyle = "#111";
+                context.fillRect(-size/16, size/2 - 4, size/8, 4);
+
+                // クールな目（より鋭く光るアイスブルー）
+                context.fillStyle = "#00ffff";
+                context.shadowColor = "#00ffff"; context.shadowBlur = 8;
+                context.beginPath();
+                context.moveTo(-size/2.2, -2); context.lineTo(-size/8, 4); context.lineTo(-size/3, 6);
+                context.moveTo(size/2.2, -2); context.lineTo(size/8, 4); context.lineTo(size/3, 6);
+                context.fill();
+                context.shadowBlur = 0;
+            }
+            else if (s.type === 'fox') {
+                // 耳（狼のような立体的で少し幅広なベース）
+                context.beginPath();
+                context.moveTo(-size/2, -size/4); context.lineTo(-size/3, -size/2-8); context.lineTo(-size/8, -size/4);
+                context.moveTo(size/2, -size/4); context.lineTo(size/3, -size/2-8); context.lineTo(size/8, -size/4);
+                context.fill();
+
+                // 黒い耳の先端（狐のアイデンティティ）
+                context.fillStyle = "#111";
+                context.beginPath();
+                context.moveTo(-size/3, -size/2-8); context.lineTo(-size/2.5, -size/4 - 4); context.lineTo(-size/4, -size/4 - 4);
+                context.moveTo(size/3, -size/2-8); context.lineTo(size/2.5, -size/4 - 4); context.lineTo(size/4, -size/4 - 4);
+                context.fill();
+
+                context.fillStyle = s.color;
+                // 体
+                context.fillRect(-size/2, -size/4, size, size*0.7);
+
+                // 白い胸元
+                context.fillStyle = "white";
+                context.fillRect(-size/3, size/4, size*0.66, size*0.2);
+
+                // ふさふさの尻尾（狼ベースで丸みとボリュームをアップ）
+                context.fillStyle = s.color;
+                context.beginPath();
+                context.moveTo(size/2, -size/8);
+                context.quadraticCurveTo(size*1.4, -size/2, size*1.2, size/3);
+                context.quadraticCurveTo(size*0.8, size/2, size/2, size/4);
+                context.fill();
+
+                // 尻尾の先の白
+                context.fillStyle = "white";
+                context.beginPath();
+                context.moveTo(size*1.15, -size/8);
+                context.quadraticCurveTo(size*1.4, -size/2, size*1.2, size/3);
+                context.quadraticCurveTo(size, size*0.4, size*0.9, size/4);
+                context.fill();
+
+                // 白い鼻面（マズル）- 狼と猫の要素
+                context.fillStyle = "white";
+context.beginPath();
+context.moveTo(-size/3, 0);
+context.lineTo(size/3, 0);
+context.lineTo(size/5, size/2-4);
+context.lineTo(-size/5, size/2-4);
+context.fill();
+
+                // 黒い鼻（ちまっとした鼻）
+                context.fillStyle = "#111";
+                context.beginPath();
+              context.arc(0, size/2 - 11, 2.5, 0, Math.PI*2);
+              context.fill();
+
+                // 猫のようなヒゲ（サイド）
+                context.strokeStyle = "white"; context.lineWidth = 1;
+                context.beginPath();
+                context.moveTo(-size/2, size/4); context.lineTo(-size/2-6, size/4-2);
+                context.moveTo(-size/2, size/4+4); context.lineTo(-size/2-6, size/4+4);
+                context.moveTo(size/2, size/4); context.lineTo(size/2+6, size/4-2);
+                context.moveTo(size/2, size/4+4); context.lineTo(size/2+6, size/4+4);
+                context.stroke();
+
+                // 切れ長のつり目（大きめにして狼や猫のスタイルに合わせる）
+                // 目（翡翠色）
+  context.fillStyle = "#00c878";
+
+  context.fillRect(-size/3, -3, 6, 6);
+
+  context.fillRect(size/3-6, -3, 6, 6);
+
+  // 瞳
+  context.fillStyle = "#000";
+  context.fillRect(-size/3+2, -3, 2, 6);
+
+context.fillRect(size/3-4, -3, 2, 6);
+
+
+            }
+            else if (s.type === 'ferret') {
+
+      // 尻尾
+      context.fillStyle = "#b88b5f";
+      context.beginPath();
+      context.moveTo(size/2, size/8);
+      context.quadraticCurveTo(size*1.4, -size/2, size*1.2, size/3);
+      context.quadraticCurveTo(size, size/2, size/2, size/3);
+      context.fill();
+
+      // 体
+      context.fillStyle = "#d6b38a";
+      context.fillRect(-size/2, -size/3, size, size*0.75);
+
+      // 顔
+      context.fillStyle = "#f3e6d2";
+      context.fillRect(-size/4, size/8, size/2, size/3);
+
+      // 耳
+      context.fillStyle = "#d6b38a";
+      context.beginPath();
+      context.moveTo(-size/3, -size/3);
+      context.lineTo(-size/5, -size/2);
+      context.lineTo(-size/10, -size/3);
+      context.moveTo(size/3, -size/3);
+      context.lineTo(size/5, -size/2);
+      context.lineTo(size/10, -size/3);
+      context.fill();
+
+      // 鼻
+      context.fillStyle = "#333";
+      context.fillRect(-2, size/3, 4, 3);
+
+      // 目
+      context.fillStyle = "#222";
+      context.fillRect(-size/5, 0, 2, 6);
+      context.fillRect(size/5-2, 0, 2, 6);
+
+  }
+            else if (s.type === 'rabbit') { context.beginPath(); context.ellipse(-size/4, -size/2-size/4, size/8, size/2, -0.1, 0, Math.PI*2); context.ellipse(size/4, -size/2-size/4, size/8, size/2, 0.1, 0, Math.PI*2); context.fill(); context.fillRect(-size/2, -size/2, size, size); }
+            else { context.fillRect(-size/2, -size/2, size, size); }
+        }
+
+
+
+
+        context.fillStyle = "#0000FF";
+        if (status === 'dead') {
+            context.strokeStyle = "#0000FF"; context.lineWidth = 4;
+            context.beginPath(); context.moveTo(-10,-5); context.lineTo(-2, 3); context.moveTo(-10, 3); context.lineTo(-2, -5); context.moveTo(2,-5); context.lineTo(10, 3); context.moveTo(2, 3); context.lineTo(10, -5); context.stroke();
+        } else if (status === 'win') {
+            context.font = "20px Arial"; context.fillText("＾", -10, 0); context.fillText("＾", 5, 0);
+        } else {
+            // 専用の目を持つスキン以外にデフォルトの目を描画
+            if (s.type !== 'cat' && s.type !== 'wolf' && s.type !== 'fox'&& s.type !== 'ferret'&& s.type !== 'husky' ) {
+                context.fillRect(-size/4, -size/6, size/6, size/6); context.fillRect(size/12, -size/6, size/6, size/6);
+            }
+        }
+        context.restore(); // globalAlphaなどの設定をリセット
+    }
+
+
+    function updatePreview() { pCtx.clearRect(0,0,100,100); drawCharacter(pCtx, 50, 50, 40, selectedSkin); }
+    function showMenu(menuId) { document.getElementById('mainMenu').style.display = (menuId === 'mainMenu') ? 'flex' : 'none'; document.getElementById('difficultyMenu').style.display = (menuId === 'difficultyMenu') ? 'flex' : 'none'; document.getElementById('abilityMenu').style.display = (menuId === 'abilityMenu') ? 'flex' : 'none'; document.getElementById('skinMenu').style.display = (menuId === 'skinMenu') ? 'flex' : 'none'; }
+    function selectEquip(mode) { selectedMode = mode; localStorage.setItem('sg_equip', mode); document.getElementById('equipStatus').innerText = "EQUIPPED: " + mode; }
+    function selectSkin(name, color, type) { selectedSkin = { name, color, type }; localStorage.setItem('sg_skin', JSON.stringify(selectedSkin)); document.getElementById('skinStatus').innerText = "SKIN: " + name; updatePreview(); }
+
+    let p = { x: canvas.width/2, y: canvas.height/2, lives: 3, power: 0, dead: 0, win: 0, invincible: 0, bombs: 0, bombEff: 0, bombTimer: 0, bitStock: 1, bitTimer: 0, shieldStock: 0, shieldTimer: 0, waveEff: 0 },
+    bullets = [],
+    enemies = [],
+    eBullets = [],
+    items = [],
+    bombItems = [],
+    boss = null,
+    bossDefeated = false,
+    kills = 0,
+    time = 30,
+    running = false,
+    warning = 0,
+    sparkles = [],
+    gameTimer = null,
+    stopTimer = 0,
+    slowScale = 1,
+    playMode = '',
+    bitActive = 0,
+    shieldActive = 0,
+    laserActive = 0,
+    hackedEnemies = [],
+    hackBombActive = 0;
+
+    const TARGET_KILLS = 30;
+    const BOMB_CHARGE_TIME = 7000; const SLOW_CHARGE_TIME = 7000; const BIT_CHARGE_TIME = 8000; const SHIELD_CHARGE_TIME = 5500;
+    const LASER_CHARGE_TIME = 14000;
+    const enemyTypes = [{ text: "劣等感", hp: 4, speed: 5, pattern: 'straight' }, { text: "停滞", hp: 2, speed: 1, pattern: 'stop-shot' }, { text: "限界", hp: 2, speed: 10, pattern: 'fast-straight' }, { text: "不安", hp: 4, speed: 3, pattern: 'wave' }, { text: "固執", hp: 5, speed: 2, pattern: 'aim-slow' }, { text: "憂鬱", hp: 4, speed: 1.5, pattern: 'slow-wobble' }, { text: "いらいら", hp: 3, speed: 2.5, pattern: 'spread-3way' }, { text: "提出期限", hp: 2, speed:4, pattern: 'kamikaze' }];
+
+    function spawnExplosion(x, y) { for(let k=0; k<15; k++) sparkles.push({x: x, y: y, vx: (Math.random()-0.5)*8, vy: (Math.random()-0.5)*8, size: Math.random()*6+3, rot: Math.random()*Math.PI*2, type: 'sparkle'}); }
+    function updateBombDisplay() {
+        let stock = (playMode === 'BIT' ? p.bitStock : (playMode === 'SHIELD' ? p.shieldStock : p.bombs));
+        document.getElementById("bombs").innerText = stock;
+        document.getElementById("typeDisp").innerText = playMode;
+        const fill = document.getElementById("bombGaugeFill");
+        const readyText = document.getElementById("bombReadyText");
+        let targetTime = (playMode === 'BIT') ? BIT_CHARGE_TIME : (playMode === 'SHIELD') ? SHIELD_CHARGE_TIME : (playMode === 'SLOW') ? SLOW_CHARGE_TIME : (playMode === 'LASER') ? LASER_CHARGE_TIME : BOMB_CHARGE_TIME;
+        let currentTimer = (playMode === 'BIT') ? p.bitTimer : (playMode === 'SHIELD') ? p.shieldTimer : p.bombTimer;
+        fill.style.width = (stock >= 3 ? 100 : (currentTimer / targetTime * 100)) + '%';
+        readyText.style.display = (stock > 0) ? 'block' : 'none';
+    }
+    function addResource() {
+        if(playMode === 'BIT' && p.bitStock < 3) { p.bitStock++; p.bitTimer = 0; }
+        else if(playMode === 'SHIELD' && p.shieldStock < 3) { p.shieldStock++; p.shieldTimer = 0; }
+        else if (p.bombs < 3) { p.bombs++; p.bombTimer = 0; }
+        updateBombDisplay();
+    }
+    function updatePwrDisplay() { document.getElementById("pwr").innerText = p.power >= 5 ? "MAX" : p.power; }
+    function gameOver() { running = false; clearInterval(gameTimer); document.getElementById("gameOverScreen").style.display = "flex"; }
+    function gameClear() { running = false; clearInterval(gameTimer); document.getElementById("clearScreen").style.display = "flex"; }
+    function applyDamage() { if (p.invincible > 0 || shieldActive > 0 || laserActive > 0) return false; p.lives--; document.getElementById("lives").innerText = "❤".repeat(Math.max(0, p.lives)); if (p.lives <= 0) { spawnExplosion(p.x, p.y); p.dead = 1; clearInterval(gameTimer); } else { p.invincible = 66; } return true; }
+
+    function startGame(diff) {
+        difficulty = diff; playMode = selectedMode;
+        if(diff === 'EASY') { time = 45; p.lives = 5; } else if(diff === 'HARD') { time = 30; p.lives = 1.5; }
+        document.getElementById("time").innerText = time; document.getElementById("lives").innerText = "❤".repeat(p.lives);
+        document.getElementById("modeDisp").innerText = playMode; document.getElementById("startScreen").style.display = "none";
+        running = true;
+        const actionHandler = (e) => {
+            if (p.dead === 0 && p.win === 0 && running) {
+                if (playMode === 'BOMB' && p.bombs > 0) { p.bombs--; p.bombEff = 33; p.waveEff = 33; }
+                else if (playMode === 'SLOW' && p.bombs > 0) {
+                    p.waveEff = 60; crtContainer.style.filter = "grayscale(100%) contrast(1.4) brightness(1.7) saturate(1.5) blur(0.5px)";
+                    if(p.bombs === 3) { p.bombs = 0; stopTimer = 600; slowScale = 0; crtContainer.style.background = "#e6e6e6"; }
+                    else { p.bombs--; stopTimer = 300; slowScale = 0.28; crtContainer.style.background = "#ffffff"; }
+                }
+                else if(playMode === 'BIT' && p.bitStock > 0) { bitActive = 4000; p.bitStock--; }
+                else if(playMode === 'SHIELD' && p.shieldStock > 0) { shieldActive = 800; p.shieldStock--; }
+                else if(playMode === 'LASER' && p.bombs > 0) { p.bombs--; laserActive = 20 + (p.power * 20); }
+                updateBombDisplay();
+            }
+        };
+        window.addEventListener('mousedown', actionHandler); window.addEventListener('touchstart', actionHandler);
+        gameTimer = setInterval(() => {
+            if(!running) { clearInterval(gameTimer); return; }
+            if (!(kills >= TARGET_KILLS - 2 && !bossDefeated && warning < 300)) {
+                if(slowScale > 0) { time -= 1; document.getElementById("time").innerText = Math.ceil(time); }
+                if(time <= 0) gameOver();
+            }
+        }, 1000);
+        loop(performance.now());
+    }
+
+    function drawPlayer(x, y) {
+        let status = 'normal';
+        if(p.dead > 0) status = 'dead';
+        else if(p.win > 0) status = 'win';
+        drawCharacter(ctx, x, y, pSize, selectedSkin, status);
+    }
+
+    setInterval(() => { if(!running || bossDefeated || p.win > 0) return; let speed = 20; let angles = p.power === 0 ? [0] : p.power === 1 ? [-0.2, 0, 0.2] : p.power === 2 ? [-0.4, -0.2, 0, 0.2, 0.4] : [-0.6, -0.4, -0.2, 0, 0.2, 0.4, 0.6]; angles.forEach(a => bullets.push({x: p.x, y: p.y - 20, dx: a*speed, dy: -speed, size: 10 + p.power*2, type: 'normal'})); if(p.power >= 5) for(let i=0; i<8; i++) { let a = i * Math.PI / 4; bullets.push({x: p.x, y: p.y, dx: Math.cos(a)*10, dy: Math.sin(a)*10, size: 8, type: 'spread'}); } }, 150);
+
+    let lastTime = 0;
+    function loop(timestamp) {
+        if(!running) return; const deltaTime = timestamp - lastTime; lastTime = timestamp;
+        const timeScale = (stopTimer > 0) ? slowScale : 1;
+        const scaledDeltaTime = deltaTime * timeScale;
+        if (playMode === 'BIT') { if(p.bitStock < 3) { p.bitTimer += scaledDeltaTime; if(p.bitTimer >= BIT_CHARGE_TIME) { p.bitStock++; p.bitTimer = 0; } } if(bitActive > 0) bitActive--; }
+        else if (playMode === 'SHIELD') { if(p.shieldStock < 3) { p.shieldTimer += scaledDeltaTime; if(p.shieldTimer >= SHIELD_CHARGE_TIME) { p.shieldStock++; p.shieldTimer = 0; } } if(shieldActive > 0) shieldActive--; }
+        else if (playMode === 'LASER') { if(p.bombs < 3) { p.bombTimer += scaledDeltaTime; if(p.bombTimer >= LASER_CHARGE_TIME) { p.bombs++; p.bombTimer = 0; } } }
+        else if (playMode === 'SLOW') { if(p.bombs < 3) { p.bombTimer += scaledDeltaTime; if(p.bombTimer >= SLOW_CHARGE_TIME) { p.bombs++; p.bombTimer = 0; } } }
+        else { if(p.bombs < 3) { p.bombTimer += scaledDeltaTime; if(p.bombTimer >= BOMB_CHARGE_TIME) { p.bombs++; p.bombTimer = 0; } } }
+        updateBombDisplay();
+        if(stopTimer > 0) {
+            stopTimer--;
+            if(stopTimer === 0) {
+                slowScale = 1;
+                crtContainer.style.background = "#0000FF";
+                crtContainer.style.filter = "none";
+            }
+        }
+        if(p.invincible > 0) p.invincible--;
+        if(kills >= TARGET_KILLS - 2 && !bossDefeated) { warning++; ctx.fillStyle = "#0000FF"; ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.fillStyle = "rgba(0,0,0,0.5)"; ctx.fillRect(0,0, canvas.width, canvas.height); if(warning % 40 < 20) { ctx.fillStyle = "white"; ctx.font = "60px 'Press Start 2P'"; ctx.textAlign = "center"; ctx.fillText("WARNING", canvas.width/2, canvas.height/2); } if(warning < 300) { requestAnimationFrame(loop); return; } } ctx.save(); ctx.fillStyle = "#0000FF"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        if(p.waveEff > 0) { let r = (60 - p.waveEff) * 20; ctx.strokeStyle = "rgba(128, 128, 128, " + (p.waveEff/60) + ")"; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI*2); ctx.stroke(); p.waveEff--; }
+        sparkles.forEach((s, i) => { s.x += s.vx * timeScale; s.y += s.vy * timeScale; s.rot += 0.2 * timeScale; ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.rot); ctx.fillStyle = s.type === 'confetti' ? (['yellow','red','cyan','magenta'][Math.floor(Math.random()*4)]) : "white"; ctx.fillRect(-s.size/2, -s.size/2, s.size, s.size); ctx.restore(); if(s.type === 'sparkle') s.size *= 0.95; if(s.size < 0.5 || s.y > canvas.height + 50) sparkles.splice(i, 1); }); if(p.bombEff > 0) { let r = (60 - p.bombEff) * 7; ctx.strokeStyle = "rgba(255,255,255," + (p.bombEff/60) + ")"; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI*2); ctx.stroke(); eBullets = eBullets.filter(eb => Math.hypot(eb.x - p.x, eb.y - p.y) > r + 30); enemies = enemies.filter(e => { if(Math.hypot(e.x - p.x, e.y - p.y) < r) { spawnExplosion(e.x, e.y); return false; } return true; }); if(boss && Math.hypot(boss.x - p.x, boss.y - p.y) < r + 50) { boss.hp -= 2; boss.stun = 120; } p.bombEff--; }
+        if(laserActive > 0) {
+            let baseW = 80 + (p.power * 60);
+            ctx.save();
+            ctx.globalCompositeOperation = 'lighter';
+            let shake = Math.sin(laserActive * 0.8) * 15;
+            let lx = p.x + shake;
+            for(let i = 0; i < 4; i++) {
+                let opacity = 0.5 + Math.random() * 0.4;
+                ctx.fillStyle = (i === 0) ? `rgba(255, 255, 255, ${opacity})` : `rgba(255, 0, 255, ${opacity * 0.6})`;
+                let w = (i === 0) ? baseW * 0.3 : baseW;
+                ctx.fillRect(lx - w/2, 0, w, p.y);
+            }
+            ctx.fillStyle = "white";
+            ctx.beginPath();
+            ctx.arc(lx, p.y, baseW/4, 0, Math.PI*2);
+            ctx.fill();
+            if (laserActive % 5 === 0) {
+                sparkles.push({x: lx, y: p.y, vx: (Math.random()-0.5)*10, vy: -5, size: 4, rot: 0, type: 'sparkle'});
+            }
+            ctx.restore();
+            eBullets = eBullets.filter(eb => !(eb.x > lx - baseW/2 - 20 && eb.x < lx + baseW/2 + 20 && eb.y < p.y));
+            enemies.forEach(e => { if(e.x > lx - baseW/2 - 35 && e.x < lx + baseW/2 + 35 && e.y < p.y) { e.hp -= (0.5 + p.power*0.25); } });
+            if(boss && boss.x > lx - baseW/2 - 90 && boss.x < lx + baseW/2 + 90 && boss.y < p.y) { boss.hp -= (1.0 + p.power*0.5); }
+            laserActive--;
+        }
+        if(bitActive > 0) {
+              // 発動した瞬間（bitActiveが開始値に近い時）に衝撃波を発生
+              if (bitActive === 3999) {
+                  p.waveEff = 60; // 既存の衝撃波エフェクトを流用
+                  // 画面内の敵をノックバック（hpを減らす or 吹き飛ばす）
+                  enemies.forEach(e => {
+                      e.y -= 100; // 上へ吹き飛ばす
+                      e.hp -= 2;  // ダメージを与える
+                  });
+              }
+
+              let leftBit = {x: p.x - 70, y: p.y};
+              let rightBit = {x: p.x + 70, y: p.y};
+              drawBit(leftBit.x, leftBit.y);
+              drawBit(rightBit.x, rightBit.y);
+
+              // ホーミング弾射出ロジック
+              if(bitActive % 40 === 0) { // 射出間隔を少し長めに
+                  [leftBit, rightBit].forEach(bit => {
+                      // 最も近い敵をターゲットに探す
+                      let target = enemies.reduce((prev, curr) => {
+                          return (Math.hypot(curr.x - bit.x, curr.y - bit.y) < Math.hypot(prev.x - bit.x, prev.y - bit.y)) ? curr : prev;
+                      }, {x: canvas.width/2, y: 0});
+
+                      let angle = Math.atan2(target.y - bit.y, target.x - bit.x);
+                      bullets.push({
+                          x: bit.x,
+                          y: bit.y,
+                          dx: Math.cos(angle) * 3, // 低速
+                          dy: Math.sin(angle) * 3,
+                          size: 20, // 大きな弾
+                          type: 'homing',
+                          dmg: 5
+                      });
+                  });
+              }
+              bitActive--;
+          }
+        if(shieldActive > 0) { let radius = 60 + (p.shieldStock * 30); ctx.strokeStyle = "cyan"; ctx.lineWidth = 6; ctx.setLineDash([10, 10]); ctx.lineDashOffset = shieldActive; if (shieldActive < 90 && Math.floor(shieldActive / 5) % 2 === 0) { ctx.strokeStyle = "transparent"; } ctx.beginPath(); ctx.arc(p.x, p.y, radius, 0, Math.PI*2); ctx.stroke(); ctx.setLineDash([]); eBullets = eBullets.filter(eb => {
+        if(Math.hypot(eb.x - p.x, eb.y - p.y) < radius) { eb.dx *= -1; eb.dy *= -1; eb.reflected = true; return true; }
+        return true;
+    });
+
+    // 敵への継続ダメージ処理に変更
+    enemies.forEach(e => {
+        if(Math.hypot(e.x - p.x, e.y - p.y) < radius) {
+            e.hp -= 1.5; // ★ダメージ量（0.1は毎フレーム与える値）
+            // 敵が死んだら爆発して消す
+            if(e.hp <= 0) {
+                spawnExplosion(e.x, e.y);
+            }
+        }
+    }); shieldActive--; } if(p.win > 0) { p.win++; p.x += (canvas.width/2 - p.x)*0.05; p.y += (canvas.height/2 - p.y)*0.05; drawPlayer(p.x, p.y); for(let i=0; i<3; i++) sparkles.push({x: Math.random()*canvas.width, y: -10, vx: (Math.random()-0.5)*4, vy: Math.random()*4+2, size: Math.random()*10+6, rot: Math.random(), type: 'confetti'}); if(p.win > 300) gameClear(); } else if(p.dead > 0) { p.dead++; drawPlayer(p.x, p.y); if(p.dead > 100) { gameOver(); return; } } else { drawPlayer(p.x, p.y); } if(Math.random() < 0.002) items.push({x: Math.random()*canvas.width, y: -20, age: 0}); items.forEach((it, i) => { it.age += 1; it.y += 3 * timeScale; it.x += Math.sin(it.age/20)*5 * timeScale; ctx.fillStyle = "yellow"; ctx.fillRect(it.x, it.y, 20, 20); if(Math.hypot(it.x - p.x, it.y - p.y) < 30) { p.power++; updatePwrDisplay(); items.splice(i, 1); } }); if(Math.random() < 0.0000005) bombItems.push({x: Math.random()*canvas.width, y: -20}); bombItems.forEach((it, i) => { it.y += 3 * timeScale; ctx.fillStyle = "#00FF00"; ctx.fillRect(it.x-12, it.y-12, 24, 24); if(Math.hypot(it.x - p.x, it.y - p.y) < 30) { addResource(); bombItems.splice(i, 1); } if(it.y > canvas.height) bombItems.splice(i, 1); }); if(kills >= TARGET_KILLS && !boss && !bossDefeated) { boss = { hp: 300, maxHp: 300, originX: canvas.width/2, age: 0, rx: 0, ry: 0, x: canvas.width/2, y: 150, stun: 0 }; document.getElementById("bossHpBar").style.display = "block"; } if(boss) { boss.age++; let stunFlash = (boss.stun > 0 && Math.floor(boss.stun/10) % 2 === 0); if(boss.stun > 0) { boss.stun--; ctx.fillStyle = "cyan"; ctx.font = "30px 'Press Start 2P'"; ctx.textAlign = "center"; ctx.fillText("STUNNED", boss.x, boss.y - 80); } else { if(boss.age % 25 === 0) { boss.rx = (Math.random()-0.5)*(canvas.width*1.4); boss.ry = (Math.random()-0.5)*(canvas.height*0.7); } boss.x += (boss.originX + boss.rx - boss.x)*0.04 * timeScale; boss.y += (150 + boss.ry - boss.y)*0.04 * timeScale; if(boss.age % 50 === 0) { let type = Math.floor(Math.random() * 3); if(type === 0) for(let k=0; k<16; k++) { let a = k * Math.PI/8; eBullets.push({x: boss.x, y: boss.y, dx: Math.cos(a)*5 * timeScale, dy: Math.sin(a)*5 * timeScale}); } else if(type === 1) for(let k=-5; k<=5; k++) { let a = Math.atan2(p.y-boss.y, p.x-boss.x) + k*0.15; eBullets.push({x: boss.x, y: boss.y, dx: Math.cos(a)*5.5 * timeScale, dy: Math.sin(a)*5.5 * timeScale}); } else for(let k=0; k<8; k++) { let a = Math.atan2(p.y-boss.y, p.x-boss.x); eBullets.push({x: boss.x, y: boss.y, dx: Math.cos(a)*(3+k*0.5) * timeScale, dy: Math.sin(a)*(3+k*0.5) * timeScale}); } } } let isBigAttack = boss.hp < Math.floor(boss.maxHp * 0.6) && (boss.age % 80 < 50); ctx.fillStyle = stunFlash ? "white" : (isBigAttack && Math.floor(boss.age / 5) % 2 === 0) ? "white" : "red"; ctx.font = "160px 'Press Start 2P'"; ctx.textAlign = "center"; ctx.fillText("課題", boss.x, boss.y+60); document.getElementById("bossHpFill").style.width = (boss.hp / boss.maxHp * 100) + "%"; if(isBigAttack && boss.age % 3 === 0 && boss.stun === 0) for(let k=0; k<20; k++) { let a = k * Math.PI/10; eBullets.push({x: boss.x, y: boss.y, dx: Math.cos(a)*6.5 * timeScale, dy: Math.sin(a)*6.5 * timeScale}); } if(boss.hp <= 0) { boss = null; bossDefeated = true; clearInterval(gameTimer); document.getElementById("bossHpBar").style.display = "none"; p.win = 1; stopTimer = 0; } } for(let i = eBullets.length - 1; i >= 0; i--) { let eb = eBullets[i]; eb.x += eb.dx * timeScale; eb.y += eb.dy * timeScale; ctx.fillStyle = eb.reflected ? "white" : "#ff5555"; ctx.beginPath(); ctx.arc(eb.x, eb.y, 10, 0, Math.PI*2); ctx.fill(); if(p.dead === 0 && p.win === 0 && Math.hypot(eb.x - p.x, eb.y - p.y) < 20) { if(applyDamage()) eBullets.splice(i, 1); continue; } if(eb.reflected) { enemies.forEach(e => { if(Math.hypot(eb.x - e.x, eb.y - e.y) < 40) { e.hp -= 2; eb.life = 0; spawnExplosion(eb.x, eb.y); } }); } if(eb.x < 0 || eb.x > canvas.width || eb.y < 0 || eb.y > canvas.height || eb.life === 0) eBullets.splice(i, 1); } enemies.forEach((e, i) => { e.age += 1; if(e.pattern === 'slow-wobble') { e.x += Math.sin(e.age/20) * 4 * timeScale; e.y += e.speed * timeScale; } else { e.x += (e.dx || 0) * timeScale; e.y += (e.dy || 0) * timeScale; } if(e.pattern === 'wave') e.x += Math.sin(e.age/10)*5 * timeScale; if(e.pattern === 'stop-shot' && e.y > 200 && e.age % 60 < 10) { let ang = Math.atan2(p.y-e.y, p.x-e.x); if(e.age % 60 === 0) eBullets.push({x: e.x, y: e.y, dx: Math.cos(ang)*2.5 * timeScale, dy: Math.sin(ang)*2.5 * timeScale}); } if(e.pattern === 'spread-3way' && e.y > 0 && e.age % 30 < 10 && e.age < 150) { let ang = Math.atan2(p.y - e.y, p.x - e.x); if(e.age % 30 === 0) for(let k=-1; k<=1; k++) { let a = ang + k * 0.3; eBullets.push({x: e.x, y: e.y, dx: Math.cos(a)*2.5 * timeScale, dy: Math.sin(a)*2.5 * timeScale}); } } if(e.pattern === 'kamikaze' && e.age % 10 < 5) { let ang = Math.atan2(p.y-e.y, p.x-e.x); e.dx = Math.cos(ang)*2.5; e.dy = Math.sin(ang)*2.5; } ctx.font = "42px 'Press Start 2P'"; ctx.fillStyle = "white"; ctx.textAlign = "center"; ctx.fillText(e.text, e.x, e.y); if(p.dead === 0 && p.win === 0 && Math.hypot(e.x - p.x, e.y - p.y) < 45) applyDamage(); if(e.y > canvas.height || e.hp <= 0) { if(e.hp <= 0) spawnExplosion(e.x, e.y); enemies.splice(i, 1); if(e.hp <= 0) { kills++; document.getElementById("rem").innerText = Math.max(0, TARGET_KILLS - kills); if(kills % 10 === 0) bombItems.push({x: Math.random()*canvas.width, y: -20}); } } }); if(Math.random() < (difficulty === 'HARD' ? 0.05 : (difficulty === 'EASY' ? 0.015 : 0.03)) && !boss && !bossDefeated) { let t = enemyTypes[Math.floor(Math.random()*enemyTypes.length)]; enemies.push({ ...t, x: Math.random()*(canvas.width-100), y: -50, age: 0, dx: t.pattern==='wave'?2:0, dy: t.speed * (difficulty === 'HARD' ? 1.5 : 1) }); } for (let i = bullets.length - 1; i >= 0; i--) { let b = bullets[i]; b.y += b.dy; b.x += b.dx; if(b.type === 'pierce') { ctx.fillStyle = "#FFF"; ctx.fillRect(b.x-2, b.y-10, 4, b.size*2); } else if(b.type === 'bomb') { ctx.fillStyle = "#FF0000"; ctx.beginPath(); ctx.arc(b.x, b.y, b.size, 0, Math.PI*2); ctx.fill(); } else { ctx.fillStyle = b.type === 'spread' ? "cyan" : "yellow"; ctx.fillRect(b.x-(b.size/2), b.y-(b.size/2), b.size, b.size); } let hit = false; for(let j = eBullets.length - 1; j >= 0; j--) { if(Math.hypot(b.x - eBullets[j].x, b.y - eBullets[j].y) < 20) { eBullets.splice(j, 1); hit = true; break; } } if(boss && Math.hypot(b.x - boss.x, b.y - boss.y) < 140) { boss.hp -= (b.dmg || 1); if(b.type === 'bomb') { spawnExplosion(b.x, b.y); enemies.forEach(otherE => { if(Math.hypot(b.x - otherE.x, b.y - otherE.y) < 150) otherE.hp -= 10; }); } if(b.type !== 'pierce') hit = true; } for (let j = enemies.length - 1; j >= 0; j--) { let e = enemies[j]; if(Math.hypot(b.x - e.x, b.y - e.y) < 55) { if(b.type === 'bomb') { spawnExplosion(b.x, e.y); enemies.forEach(otherE => { if(Math.hypot(e.x - otherE.x, e.y - otherE.y) < 150) otherE.hp -= 10; }); if(boss && Math.hypot(e.x - boss.x, e.y - boss.y) < 150) boss.hp -= 10; } e.hp -= (b.dmg || 1); if(b.type !== 'pierce') hit = true; if(e.hp <= 0) { spawnExplosion(e.x, e.y); enemies.splice(j, 1); kills++; document.getElementById("rem").innerText = Math.max(0, TARGET_KILLS - kills); if(kills % 10 === 0) bombItems.push({x: Math.random()*canvas.width, y: -20}); } } } if(b.x < 0 || b.x > canvas.width || b.y < 0 || b.y > canvas.height || hit) bullets.splice(i, 1); } ctx.restore(); requestAnimationFrame(loop); }
+    const moveHandler = (e) => { if(p.dead === 0 && p.win === 0) { let clientX = e.touches ? e.touches[0].clientX : e.clientX; let clientY = e.touches ? e.touches[0].clientY : e.clientY; p.x = clientX; p.y = clientY; } };
+    window.onmousemove = moveHandler; window.ontouchmove = (e) => { moveHandler(e); e.preventDefault(); };
+    updatePreview();
+</script>
+</body>
+</html>

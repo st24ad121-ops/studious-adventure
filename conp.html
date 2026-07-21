@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>secret Windows</title>
+    <link rel="icon" href="images/gamelogo.svg" type="image/svg+xml">
+    <style>
+        :root {
+            --cursor-url: url('https://cdn.rawgit.com/theo-c/win98-cursor/master/cursor.cur'), auto;
+        }
+        html, body, button, .icon-container, .taskbar, span, canvas, input[type="range"] {
+            cursor: var(--cursor-url);
+        }
+
+        button, .icon-container, .start-btn, span[onclick] {
+            cursor: pointer;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            width: 100vw; height: 100vh;
+            background-color: #0000FF;
+            transition: background 0.3s;
+            font-family: 'Tahoma', 'MS Sans Serif', 'Verdana', sans-serif;
+            overflow: hidden;
+            filter: brightness(100%);
+        }
+
+        .bg-image {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover; z-index: -1;
+        }
+
+        /* 背景パターン（省略せずそのまま） */
+        .bg-grid { background-color: #333; background-image: radial-gradient(#666 1px, transparent 1px); background-size: 30px 30px; }
+        .bg-gradient { background: linear-gradient(135deg, #0000FF, #FF00FF); }
+        .bg-checker { background-color: #000; background-image: linear-gradient(45deg, #FFD700 25%, transparent 25%, transparent 75%, #FFD700 75%, #FFD700), linear-gradient(45deg, #FFD700 25%, transparent 25%, transparent 75%, #FFD700 75%, #FFD700); background-size: 40px 40px; background-position: 0 0, 20px 20px; }
+        .bg-rainbow { background: linear-gradient(to right, #FF0000, #FF7F00, #FFFF00, #00FF00, #0000FF, #4B0082, #8B00FF); }
+        .bg-dots { background-color: #222; background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 20px 20px; }
+        .bg-wave { background: radial-gradient(circle at 100% 50%, transparent 20%, #444 21%, #444 34%, transparent 35%, transparent), radial-gradient(circle at 0% 50%, transparent 20%, #444 21%, #444 34%, transparent 35%, transparent) 0 -50px; background-color: #222; background-size: 100px 100px; }
+        .bg-stripe { background: repeating-linear-gradient(0deg, #333, #333 10px, #444 10px, #444 20px); }
+        .bg-wagara { background-color: #bc8f8f; background-image: radial-gradient(#d2b48c 20%, transparent 20%), radial-gradient(#d2b48c 20%, transparent 20%); background-size: 60px 60px; background-position: 0 0, 30px 30px; }
+        .bg-sakura { background-color: #fff0f5; background-image: radial-gradient(#ffb6c1 20%, transparent 20%), radial-gradient(#ffb6c1 20%, transparent 20%); background-size: 50px 50px; background-position: 0 0, 25px 25px; }
+        .bg-mint { background-color: #e0fff0; background-image: linear-gradient(30deg, #b2fba5 12%, transparent 12.5%, transparent 87%, #b2fba5 87.5%, #b2fba5); background-size: 50px 50px; }
+        .bg-hishi { background-color: #8b0000; background-image: linear-gradient(45deg, #a52a2a 25%, transparent 25%, transparent 75%, #a52a2a 75%, #a52a2a), linear-gradient(45deg, #a52a2a 25%, transparent 25%, transparent 75%, #a52a2a 75%, #a52a2a); background-size: 60px 60px; background-position: 0 0, 30px 30px; }
+        .bg-cross { background-color: #fff; background-image: linear-gradient(90deg, #ccc 1px, transparent 1px), linear-gradient(0deg, #ccc 1px, transparent 1px); background-size: 20px 20px; }
+        .bg-zigzag { background-color: #f0f0f0; background-image: linear-gradient(135deg, #ddd 25%, transparent 25%), linear-gradient(225deg, #ddd 25%, transparent 25%), linear-gradient(45deg, #ddd 25%, transparent 25%), linear-gradient(315deg, #ddd 25%, transparent 25%); background-size: 40px 40px; }
+        .bg-star { background-color: #000033; background-image: radial-gradient(white 1px, transparent 1px); background-size: 50px 50px; }
+
+        .crt-overlay{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:9999;
+
+      background:
+          /* 横の走査線 */
+          repeating-linear-gradient(
+              0deg,
+              rgba(0,0,0,.20) 0px,
+              rgba(0,0,0,.20) 2px,
+              rgba(255,255,255,.03) 3px,
+              rgba(255,255,255,.03) 4px
+          ),
+
+          /* RGBサブピクセル */
+          repeating-linear-gradient(
+              90deg,
+              rgba(255,0,0,.05) 0px,
+              rgba(255,0,0,.05) 1px,
+              rgba(0,255,0,.05) 2px,
+              rgba(0,255,0,.05) 3px,
+              rgba(0,0,255,.05) 4px,
+              rgba(0,0,255,.05) 5px
+          );
+
+      animation:crtFlicker .12s infinite;
+  }
+  body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:9998;
+
+      background:
+          radial-gradient(
+              ellipse at center,
+              rgba(255,255,255,0) 55%,
+              rgba(0,0,0,.18) 90%,
+              rgba(0,0,0,.45) 100%
+          );
+  }
+
+  .desktop{
+    transform:perspective(1800px) rotateX(.3deg);
+}
+
+@keyframes crtFlicker{
+
+    0%{
+        opacity:.96;
+    }
+
+    50%{
+        opacity:.91;
+    }
+
+    100%{
+        opacity:.97;
+    }
+
+}
+
+body{
+    text-shadow:
+        -.4px 0 rgba(255,0,0,.25),
+         .4px 0 rgba(0,255,255,.25);
+       }@keyframes boot{
+
+           0%{
+               transform:scaleY(0);
+               opacity:0;
+           }
+
+           20%{
+               transform:scaleY(.05);
+               opacity:1;
+           }
+
+           100%{
+               transform:scaleY(1);
+           }
+
+       }
+
+       body{
+           animation:boot .11s ease-out;
+       }
+        .desktop { position: relative; width: 100%; height: calc(100vh - 40px); z-index: 1; }
+        .icon-container { position: absolute; width: 80px; text-align: center; color: white; }
+
+        /* 既存のアイコンCSS */
+        .char-icon { width: 50px; height: 50px; background: #fff; border: 3px solid #000; margin: 0 auto; position: relative; }
+        .eye { position: absolute; width: 8px; height: 8px; background: #000; top: 15px; }
+        .eye.left { left: 10px; } .eye.right { right: 10px; }
+        .folder-icon { width: 50px; height: 40px; background: #FFD700; border: 2px solid #000; margin: 0 auto; position: relative; }
+        .folder-icon::before { content: ""; position: absolute; top: -8px; left: 0; width: 20px; height: 8px; background: #FFD700; border: 2px solid #000; border-bottom: none; }
+        .calc-icon { width: 50px; height: 50px; background: #C0C0C0; border: 2px solid #000; margin: 0 auto; display: flex; flex-direction: column; padding: 4px; box-sizing: border-box; gap: 4px; }
+        .calc-screen { width: 100%; height: 10px; background: #fff; border: 1px solid #000; }
+        .calc-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; flex-grow: 1; }
+        .calc-btns div { background: #888; border: 1px solid #000; }
+        .paint-icon { width: 50px; height: 50px; background: #fff; border: 2px solid #000; margin: 0 auto; position: relative; border-radius: 10px 10px 40px 40px; overflow: hidden; }
+        .paint-icon::before { content: ""; position: absolute; top: 10px; left: 8px; width: 10px; height: 10px; background: red; border-radius: 50%; box-shadow: 22px 0 0 blue, 11px 15px 0 #32CD32; }
+        .ie-icon { width: 50px; height: 50px; background: #fff; border: 2px solid #000; border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+        .ie-icon::before { content: 'e'; font-size: 40px; color: #000080; font-family: "Times New Roman", serif; font-weight: bold; font-style: italic; margin-top: -5px; }
+        .cal-icon { width: 50px; height: 50px; background: #fff; border: 2px solid #000; margin: 0 auto; display: flex; flex-direction: column; box-sizing: border-box; }
+        .cal-icon-top { height: 12px; background: #000080; border-bottom: 2px solid #000; width: 100%; }
+        .cal-icon-bottom { flex-grow: 1; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 22px; color: #000; }
+        .player-icon { width: 50px; height: 50px; background: #C0C0C0; border: 2px outset #fff; margin: 0 auto; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: bold; color: #000080; box-sizing: border-box; }
+        .player-icon::before { content: "♬"; }
+        .set-icon { width: 50px; height: 50px; background: #C0C0C0; border: 2px solid #000; margin: 0 auto; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+        .set-icon::before { content: "⚙"; font-size: 40px; color: #555; }
+
+        /* ★新規追加するアイコンCSS★ */
+        .cmd-icon { width: 50px; height: 50px; background: #000; border: 2px outset #fff; margin: 0 auto; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+        .cmd-icon::before { content: ">_"; color: #0f0; font-family: monospace; font-size: 20px; font-weight: bold; }
+
+        .weather-icon { width: 50px; height: 50px; background: #87CEEB; border: 2px outset #fff; margin: 0 auto; display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 8px; position: relative;}
+        .weather-icon::before { content: "☀️"; font-size: 28px; }
+
+        .trash-icon { width: 40px; height: 45px; background: #C0C0C0; border: 2px solid #000; margin: 0 auto; position: relative; border-radius: 0 0 5px 5px; border-top: none; display: flex; align-items: center; justify-content: center;}
+        .trash-icon::before { content: ""; position: absolute; top: -10px; left: -2px; width: 40px; height: 8px; background: #C0C0C0; border: 2px solid #000; border-radius: 3px 3px 0 0; }
+        .trash-icon::after { content: "🗑️"; font-size: 24px; display: block; margin-top: 5px;}
+
+        .label { font-size: 12px; margin-top: 5px; text-shadow: 1px 1px #000; background: rgba(0,0,0,0.3); padding: 2px; user-select: none; }
+
+        .window {
+            display: none; position: absolute; top: 50px; left: 150px; width: 320px; height: auto;
+            background: #C0C0C0; border: 3px outset #fff; z-index: 500; padding: 3px; box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+            overflow:hidden;
+        }
+
+
+
+        .window::after{
+    content:"";
+    position:absolute;
+    inset:0;
+
+    background:
+        linear-gradient(
+            rgba(255,255,255,.03) 50%,
+            rgba(0,0,0,.18) 50%
+        );
+
+    background-size:100% 4px;
+
+    pointer-events:none;
+    opacity:.55;
+
+    z-index:9999;
+}
+
+
+.window::before{
+    content:"";
+    position:absolute;
+    inset:0;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(255,255,255,.08) 0%,
+            rgba(255,255,255,0) 60%,
+            rgba(0,0,0,.18) 100%
+        );
+
+    pointer-events:none;
+    z-index:9998;
+}
+        #calcWindow { width: 220px; }
+        #ieWindow { width: 450px; height: 350px; }
+        #calWindow { width: 250px; }
+        #playerWindow { width: 250px; }
+        #setWindow { width: 250px; }
+
+        /* ★新規追加するウィンドウのサイズ調整★ */
+        #cmdWindow { width: 450px; }
+        #weatherWindow { width: 220px; }
+        #trashWindow { width: 300px; }
+        #cmdWindow .win-body{
+    text-shadow:
+        0 0 4px #ffffff55,
+        0 0 8px #ffffff22;
+}
+#cmdInput{
+    caret-color:#fff;
+}
+
+#cmdInput::after{
+    content:"_";
+    animation:blink .8s infinite;
+}
+
+@keyframes blink{
+    50%{
+        opacity:0;
+    }
+}
+        .win-header { background: #000080; color: white; padding: 2px 5px; font-size: 12px; display: flex; justify-content: space-between; cursor: move; user-select: none; }
+        .win-body { padding: 10px; }
+        .wall-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+        .color-btn, .paint-btn { border: 2px outset #fff; cursor: pointer; }
+        .color-btn { height: 35px; background-size: cover; background-position: center; font-size: 7px; }
+        .color-btn:active, .paint-btn:active { border: 2px inset #fff; }
+        .calc-btn { height: 30px; font-weight: bold; border: 2px outset #fff; cursor: pointer; background: #C0C0C0; }
+        .calc-btn:active { border: 2px inset #fff; }
+
+        .taskbar {
+            position: absolute; bottom: 0; left: 0; width: 100%; height: 40px;
+            background: #C0C0C0; border-top: 3px solid #fff; border-left: 3px solid #fff;
+            display: flex; align-items: center; justify-content: space-between; padding: 0 10px; z-index: 200; box-sizing: border-box;
+        }
+        .start-btn { background: #C0C0C0; border: 2px solid #fff; padding: 5px 15px; font-weight: bold; border-right: 2px solid #000; border-bottom: 2px solid #000; user-select: none;}
+        #clock { font-size: 14px; font-weight: bold; padding-right: 10px; color: #000; }
+
+        input[type="range"] {
+            -webkit-appearance: none; width: 100%; height: 10px;
+            background: #888; border: 2px inset #fff; outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none; appearance: none; width: 15px; height: 20px;
+            background: #C0C0C0; border: 2px outset #fff; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <img src="images/IMG_5279.JPG" alt="Desktop Background" class="bg-image">
+    <div class="crt-overlay"></div>
+
+    <div class="desktop">
+        <!-- 既存のアイコン -->
+        <div class="icon-container" ondblclick="location.href='game.html'">
+            <div class="char-icon"><div class="eye left"></div><div class="eye right"></div></div>
+            <div class="label">GAME</div>
+        </div>
+        <div class="icon-container" ondblclick="location.href='index.html'">
+            <div class="folder-icon"></div>
+            <div class="label">PORTFOLIO</div>
+        </div>
+        <div class="icon-container" ondblclick="document.getElementById('wallWindow').style.display='block'">
+            <div class="folder-icon" style="background:#87CEFA;"></div>
+            <div class="label">WALLPAPER</div>
+        </div>
+        <div class="icon-container" ondblclick="document.getElementById('noteWindow').style.display='block'">
+            <div class="folder-icon" style="background:#fff;"></div>
+            <div class="label">NOTE.EXE</div>
+        </div>
+        <div class="icon-container" ondblclick="document.getElementById('ieWindow').style.display='block'">
+            <div class="ie-icon"></div>
+            <div class="label">IE.EXE</div>
+        </div>
+        <div class="icon-container" ondblclick="document.getElementById('calcWindow').style.display='block'">
+            <div class="calc-icon">
+                <div class="calc-screen"></div>
+                <div class="calc-btns"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+            </div>
+            <div class="label">CALC.EXE</div>
+        </div>
+        <div class="icon-container" ondblclick="document.getElementById('paintWindow').style.display='block'">
+            <div class="paint-icon"></div>
+            <div class="label">PAINT.EXE</div>
+        </div>
+        <div class="icon-container" ondblclick="document.getElementById('calWindow').style.display='block'">
+            <div class="cal-icon">
+                <div class="cal-icon-top"></div>
+                <div class="cal-icon-bottom" id="calIconDay">1</div>
+            </div>
+            <div class="label">CALENDAR</div>
+        </div>
+        <div class="icon-container" ondblclick="document.getElementById('playerWindow').style.display='block'">
+            <div class="player-icon"></div>
+            <div class="label">PLAYER.EXE</div>
+        </div>
+        <div class="icon-container" ondblclick="document.getElementById('setWindow').style.display='block'">
+            <div class="set-icon"></div>
+            <div class="label">SETTINGS</div>
+        </div>
+
+        <!-- ★新規追加したアイコン★ -->
+        <div class="icon-container" ondblclick="document.getElementById('cmdWindow').style.display='block'">
+            <div class="cmd-icon"></div>
+            <div class="label">CMD.EXE</div>
+        </div>
+        <div class="icon-container" ondblclick="document.getElementById('weatherWindow').style.display='block'">
+            <div class="weather-icon"></div>
+            <div class="label">WEATHER</div>
+        </div>
+        <div class="icon-container" ondblclick="document.getElementById('trashWindow').style.display='block'">
+            <div class="trash-icon"></div>
+            <div class="label">ごみ箱</div>
+        </div>
+    </div>
+
+    <!-- 各種既存ウィンドウ -->
+    <div id="wallWindow" class="window">
+        <div class="win-header">WallSettings.exe<span onclick="this.parentElement.parentElement.style.display='none'"> X </span></div>
+        <div class="win-body wall-grid">
+            <button class="color-btn" onclick="setImgBg('images/IMG_5279.JPG')">IMG</button>
+            <button class="color-btn" onclick="setSolidBg('#0000FF')">BLUE</button>
+            <button class="color-btn" onclick="setPatternBg('bg-grid')">GRID</button>
+            <button class="color-btn" onclick="setPatternBg('bg-gradient')">GRAD</button>
+            <!-- 他ボタン省略せずそのまま -->
+            <button class="color-btn" onclick="setPatternBg('bg-checker')">CHCK</button>
+            <button class="color-btn" onclick="setPatternBg('bg-rainbow')">RAIN</button>
+            <button class="color-btn" onclick="setPatternBg('bg-dots')">DOTS</button>
+            <button class="color-btn" onclick="setPatternBg('bg-wave')">WAVE</button>
+            <button class="color-btn" onclick="setPatternBg('bg-stripe')">STRP</button>
+            <button class="color-btn" onclick="setPatternBg('bg-wagara')">W-ARA</button>
+            <button class="color-btn" onclick="setPatternBg('bg-sakura')">SAKU</button>
+            <button class="color-btn" onclick="setPatternBg('bg-mint')">MINT</button>
+            <button class="color-btn" onclick="setPatternBg('bg-hishi')">HISH</button>
+            <button class="color-btn" onclick="setPatternBg('bg-cross')">CRSS</button>
+            <button class="color-btn" onclick="setPatternBg('bg-zigzag')">ZIGZ</button>
+            <button class="color-btn" onclick="setPatternBg('bg-star')">STAR</button>
+        </div>
+    </div>
+
+    <div id="noteWindow" class="window">
+        <div class="win-header">Note.exe<span onclick="this.parentElement.parentElement.style.display='none'"> X </span></div>
+        <div class="win-body" style="padding:5px;">
+            <textarea style="width:100%; height:150px; resize:none;">僕らは遊ぶべきだと思う　いやまじで</textarea>
+        </div>
+    </div>
+
+    <div id="ieWindow" class="window">
+        <div class="win-header">Internet Explorer<span onclick="this.parentElement.parentElement.style.display='none'"> X </span></div>
+        <div class="win-body" style="padding: 0; height: calc(100% - 18px); display: flex; flex-direction: column; background: #C0C0C0;">
+            <div style="padding: 5px; display: flex; gap: 5px; border-bottom: 2px groove #fff; align-items: center;">
+                <span style="font-size: 12px;">Address</span>
+                <input type="text" value="https://www.wikipedia.org/" style="flex-grow: 1; border: 2px inset #fff; padding: 2px; color: #555;" readonly>
+            </div>
+            <iframe src="https://www.wikipedia.org/" style="width:100%; flex-grow:1; border:none; background: #fff;"></iframe>
+        </div>
+    </div>
+
+    <div id="calcWindow" class="window">
+        <div class="win-header">Calc.exe<span onclick="this.parentElement.parentElement.style.display='none'"> X </span></div>
+        <div class="win-body" style="padding:5px; background: #C0C0C0;">
+            <input type="text" id="calcDisplay" disabled style="width: 100%; height: 30px; text-align: right; margin-bottom: 5px; font-size: 18px; box-sizing: border-box; background: #fff; border: 2px inset #fff;">
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;">
+                <button class="calc-btn" onclick="calcInput('7')">7</button>
+                <button class="calc-btn" onclick="calcInput('8')">8</button>
+                <button class="calc-btn" onclick="calcInput('9')">9</button>
+                <button class="calc-btn" onclick="calcInput('/')">/</button>
+                <button class="calc-btn" onclick="calcInput('4')">4</button>
+                <button class="calc-btn" onclick="calcInput('5')">5</button>
+                <button class="calc-btn" onclick="calcInput('6')">6</button>
+                <button class="calc-btn" onclick="calcInput('*')">*</button>
+                <button class="calc-btn" onclick="calcInput('1')">1</button>
+                <button class="calc-btn" onclick="calcInput('2')">2</button>
+                <button class="calc-btn" onclick="calcInput('3')">3</button>
+                <button class="calc-btn" onclick="calcInput('-')">-</button>
+                <button class="calc-btn" onclick="calcInput('0')">0</button>
+                <button class="calc-btn" onclick="calcInput('.')">.</button>
+                <button class="calc-btn" onclick="calcInput('=')">=</button>
+                <button class="calc-btn" onclick="calcInput('+')">+</button>
+                <button class="calc-btn" onclick="calcClear()" style="grid-column: span 4;">C</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="paintWindow" class="window" style="width: 320px;">
+        <div class="win-header">Paint.exe<span onclick="this.parentElement.parentElement.style.display='none'"> X </span></div>
+        <div class="win-body" style="padding: 5px; background: #C0C0C0;">
+            <canvas id="paintCanvas" width="300" height="200" style="background: #fff; border: 2px inset #fff; display: block;"></canvas>
+            <div style="display: flex; gap: 5px; margin-top: 5px; align-items: center;">
+                <button class="paint-btn" onclick="ctx.strokeStyle='black'" style="background:black; width:20px; height:20px;"></button>
+                <button class="paint-btn" onclick="ctx.strokeStyle='red'" style="background:red; width:20px; height:20px;"></button>
+                <button class="paint-btn" onclick="ctx.strokeStyle='blue'" style="background:blue; width:20px; height:20px;"></button>
+                <button class="paint-btn" onclick="ctx.strokeStyle='#32CD32'" style="background:#32CD32; width:20px; height:20px;"></button>
+                <button class="paint-btn" onclick="ctx.clearRect(0, 0, canvas.width, canvas.height)" style="margin-left: auto; padding: 2px 10px;">Clear</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="calWindow" class="window">
+        <div class="win-header">Calendar.exe<span onclick="this.parentElement.parentElement.style.display='none'"> X </span></div>
+        <div class="win-body" style="padding: 10px; background: #fff; text-align: center;">
+            <h3 id="calTitle" style="margin: 0 0 10px 0; font-size: 14px; color: #000080;"></h3>
+            <div id="calGrid" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; font-size: 12px; color: #000;"></div>
+        </div>
+    </div>
+
+    <div id="playerWindow" class="window">
+        <div class="win-header">Media Player<span onclick="this.parentElement.parentElement.style.display='none'"> X </span></div>
+        <div class="win-body" style="padding: 15px 10px; background: #C0C0C0; text-align: center;">
+            <div style="background: #000; color: #0f0; font-family: monospace; padding: 5px; margin-bottom: 10px; border: 2px inset #fff; height: 18px; overflow: hidden; display: flex; align-items: center; font-size: 12px;">
+                <marquee id="trackTitle" scrollamount="3">Select a track...</marquee>
+            </div>
+            <div id="playlist" style="display: flex; flex-direction: column; gap: 3px; margin-bottom: 10px; font-size: 12px;"></div>
+            <div style="display: flex; justify-content: center; gap: 5px;">
+                <button class="calc-btn" style="width: 40px;" onclick="playAudio()">▶</button>
+                <button class="calc-btn" style="width: 40px;" onclick="pauseAudio()">⏸</button>
+                <button class="calc-btn" style="width: 40px;" onclick="stopAudio()">⏹</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="setWindow" class="window">
+        <div class="win-header">Settings.exe<span onclick="this.parentElement.parentElement.style.display='none'"> X </span></div>
+        <div class="win-body" style="padding: 10px; background: #C0C0C0;">
+            <div style="margin-bottom: 15px;">
+                <label style="font-size: 12px; font-weight: bold; color: #000;">画面の明るさ</label>
+                <input type="range" id="brightRange" min="20" max="150" value="100" oninput="changeBrightness(this.value)">
+            </div>
+            <div>
+                <label style="font-size: 12px; font-weight: bold; color: #000;">音量 (Volume)</label>
+                <input type="range" id="volRange" min="0" max="100" value="50" oninput="changeVolume(this.value)">
+            </div>
+        </div>
+    </div>
+
+    <!-- ★新規追加したウィンドウ★ -->
+    <!-- コマンドプロンプト -->
+    <div id="cmdWindow" class="window">
+        <div class="win-header">C:\WINDOWS\system32\cmd.exe<span onclick="this.parentElement.parentElement.style.display='none'"> X </span></div>
+        <div class="win-body" style="padding: 0; background: #000; height: 250px; overflow-y: auto; font-family: 'MS Gothic', monospace; color: #ccc;" id="cmdBody">
+            <div id="cmdOutput" style="padding: 5px;">Microsoft Windows [Version 98]<br>(C) Copyright Microsoft Corp 1981-1999.<br><br></div>
+            <div style="display: flex; padding: 0 5px 5px 5px;">
+                <span style="margin-right: 5px;">C:\WINDOWS&gt;</span>
+                <input type="text" id="cmdInput" style="flex-grow: 1; background: transparent; border: none; color: #ccc; font-family: monospace; outline: none;" onkeypress="handleCmd(event)" autocomplete="off" spellcheck="false">
+            </div>
+        </div>
+    </div>
+
+    <!-- 天気予報 -->
+    <div id="weatherWindow" class="window">
+    <div class="win-header">
+        Weather.exe
+        <span onclick="this.parentElement.parentElement.style.display='none'"> X </span>
+    </div>
+
+    <div class="win-body" style="padding:15px;background:#fff;text-align:center;border:2px inset #fff;">
+
+        <h3 id="weatherCity">現在地の天気</h3>
+
+        <div id="weatherIcon" style="font-size:60px;">⛅</div>
+
+        <div id="weatherText">取得中...</div>
+
+        <div style="margin-top:15px;">
+            <span id="tempMax"></span><br>
+            <span id="tempMin"></span>
+        </div>
+
+    </div>
+</div>
+
+    <!-- ごみ箱 -->
+    <div id="trashWindow" class="window">
+    <div class="win-header">
+        ごみ箱
+        <span onclick="this.parentElement.parentElement.style.display='none'"> X </span>
+    </div>
+
+    <div class="win-body" style="background:#fff;padding:10px;">
+        <div id="trashList" style="height:120px;overflow-y:auto;border:2px inset #fff;padding:5px;">
+            このフォルダーは空です。
+        </div>
+
+        <div style="margin-top:10px;text-align:right;">
+            <button class="calc-btn" onclick="restoreTrash()">元に戻す</button>
+            <button class="calc-btn" onclick="emptyTrash()">空にする</button>
+        </div>
+    </div>
+</div>
+
+    <div class="taskbar">
+        <div class="start-btn">START</div>
+        <div id="clock">00:00</div>
+    </div>
+
+    <script>
+        // --- 既存のスクリプト ---
+        const playlist = [
+            { title: "Beethoven Piano Sonata No. 14 in C♯ minor “Moonlight” ", src: "images/moonlight.mp3" },
+            { title: "Bach: Orchestral Suite No. 2, Badinerie", src: "images/he.mp3" },
+            { title: "Vivaldi: Spring", src: "images/spring.mp3" }
+        ];
+
+        let audioPlayer = new Audio();
+        audioPlayer.volume = 0.5;
+
+        const playlistEl = document.getElementById('playlist');
+        playlist.forEach((track) => {
+            const btn = document.createElement('button');
+            btn.className = 'calc-btn';
+            btn.style.width = '100%';
+            btn.innerText = track.title;
+            btn.onclick = () => {
+                audioPlayer.src = track.src;
+                document.getElementById('trackTitle').innerText = track.title;
+                playAudio();
+            };
+            playlistEl.appendChild(btn);
+        });
+
+        function playAudio() { audioPlayer.play().catch(e => alert("ブラウザの制限により自動再生ができません。画面をクリックしてから再生ボタンを押してください。")); }
+        function pauseAudio() { audioPlayer.pause(); }
+        function stopAudio() { audioPlayer.pause(); audioPlayer.currentTime = 0; }
+
+        function changeBrightness(val) { document.body.style.filter = `brightness(${val}%)`; }
+        function changeVolume(val) { audioPlayer.volume = val / 100; }
+
+        function setImgBg(src) {
+            const bgImg = document.querySelector('.bg-image');
+            bgImg.src = src; bgImg.style.display = 'block';
+            document.body.className = ''; document.body.style.background = '';
+        }
+        function setSolidBg(bg) {
+            document.querySelector('.bg-image').style.display = 'none';
+            document.body.className = ''; document.body.style.background = bg;
+        }
+        function setPatternBg(cls) {
+            document.querySelector('.bg-image').style.display = 'none';
+            document.body.style.background = ''; document.body.className = cls;
+        }
+
+        let calcVal = "";
+        function calcInput(v) {
+            if (v === '=') {
+                try { calcVal = String(Function('return ' + calcVal)()); } catch(e) { calcVal = "Error"; }
+            } else {
+                if(calcVal === "Error") calcVal = "";
+                calcVal += v;
+            }
+            document.getElementById('calcDisplay').value = calcVal;
+        }
+        function calcClear() { calcVal = ""; document.getElementById('calcDisplay').value = calcVal; }
+
+        const canvas = document.getElementById('paintCanvas');
+        const ctx = canvas.getContext('2d');
+        let painting = false;
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = 'black';
+
+        canvas.onmousedown = (e) => { painting = true; draw(e); };
+        canvas.onmouseup = () => { painting = false; ctx.beginPath(); };
+        canvas.onmouseleave = () => { painting = false; ctx.beginPath(); };
+        canvas.onmousemove = draw;
+
+        function draw(e) {
+            if (!painting) return;
+            const rect = canvas.getBoundingClientRect();
+            ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+        }
+
+        function initCalendar() {
+            const today = new Date();
+            const y = today.getFullYear();
+            const m = today.getMonth();
+            const currentDay = today.getDate();
+
+            document.getElementById('calIconDay').innerText = currentDay;
+            document.getElementById('calTitle').innerText = `${y}年 ${m + 1}月`;
+
+            const firstDay = new Date(y, m, 1).getDay();
+            const daysInMonth = new Date(y, m + 1, 0).getDate();
+            const grid = document.getElementById('calGrid');
+            const days = ['日','月','火','水','木','金','土'];
+
+            let html = '';
+            days.forEach(d => html += `<div style="font-weight:bold; background:#ccc; padding:2px;">${d}</div>`);
+            for(let i=0; i<firstDay; i++) html += `<div></div>`;
+            for(let i=1; i<=daysInMonth; i++) {
+                const isToday = i === currentDay ? 'background:#000080; color:#fff; font-weight:bold;' : '';
+                html += `<div style="${isToday} padding:2px;">${i}</div>`;
+            }
+            grid.innerHTML = html;
+        }
+
+        function initDrag(elm, handle) {
+            let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+            handle.onmousedown = (e) => {
+                if(e.target.tagName === 'INPUT' || e.target.tagName === 'CANVAS') return;
+                e.preventDefault();
+                pos3 = e.clientX; pos4 = e.clientY;
+                document.onmouseup = () => { document.onmouseup = null; document.onmousemove = null; };
+                document.onmousemove = (e) => {
+                    pos1 = pos3 - e.clientX; pos2 = pos4 - e.clientY;
+                    pos3 = e.clientX; pos4 = e.clientY;
+                    elm.style.top = (elm.offsetTop - pos2) + "px";
+                    elm.style.left = (elm.offsetLeft - pos1) + "px";
+                };
+            };
+        }
+
+        // --- ★新規追加したスクリプト★ ---
+        // コマンドプロンプトの動作
+        function handleCmd(e) {
+            if (e.key === 'Enter') {
+                const input = document.getElementById('cmdInput');
+                const output = document.getElementById('cmdOutput');
+                const cmdBody = document.getElementById('cmdBody');
+                const cmd = input.value.trim();
+
+                output.innerHTML += `C:\\WINDOWS&gt;${cmd}<br>`;
+
+                const lowerCmd = cmd.toLowerCase();
+                if (lowerCmd === 'help') {
+                    output.innerHTML += `サポートされているコマンド:<br> help - ヘルプを表示<br> date - 日付を表示<br> time - 時刻を表示<br> cls  - 画面を消去<br>`;
+                } else if (lowerCmd === 'date' || lowerCmd === 'time') {
+                    output.innerHTML += `${new Date().toLocaleString()}<br>`;
+                } else if (lowerCmd === 'cls') {
+                    output.innerHTML = `Microsoft Windows [Version 98]<br>(C) Copyright Microsoft Corp 1981-1999.<br><br>`;
+                } else if (cmd !== '') {
+                    output.innerHTML += `'${cmd}' は、内部コマンドまたは外部コマンド、<br>操作可能なプログラムまたはバッチ ファイルとして認識されていません。<br>`;
+                }
+
+                input.value = '';
+                // 自動で一番下までスクロール
+                setTimeout(() => {
+                    cmdBody.scrollTop = cmdBody.scrollHeight;
+                }, 10);
+            }
+        }
+
+        // --- ウィンドウとアイコンの初期化 ---
+        document.addEventListener('DOMContentLoaded', () => {
+            initCalendar();
+
+            const windows = document.querySelectorAll('.window');
+            windows.forEach(win => {
+                const header = win.querySelector('.win-header');
+                initDrag(win, header);
+                // クリックで最前面へ
+                win.onmousedown = () => {
+                    windows.forEach(w => w.style.zIndex = 500);
+                    win.style.zIndex = 501;
+                };
+            });
+
+            // アイコンをグリッド状に自動配置 (追加したアイコンも綺麗に並びます)
+            const icons = document.querySelectorAll('.icon-container');
+            icons.forEach((icon, i) => {
+                const col = Math.floor(i / 6); // 1列に6個配置
+                const row = i % 6;
+                icon.style.top = (20 + row * 90) + 'px';
+                icon.style.left = (20 + col * 90) + 'px';
+                initDrag(icon, icon);
+            });
+        });
+
+        function updateClock() { document.getElementById('clock').innerText = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
+        setInterval(updateClock, 1000); updateClock();
+        let trashItems = [];
+        function deleteIcon(icon){
+
+    trashItems.push({
+        element: icon,
+        name: icon.querySelector(".label").innerText
+    });
+
+    icon.style.display="none";
+
+    updateTrash();
+}
+function updateTrash(){
+
+    const list=document.getElementById("trashList");
+
+    if(trashItems.length===0){
+        list.innerHTML="このフォルダーは空です。";
+        return;
+    }
+
+    list.innerHTML="";
+
+    trashItems.forEach(item=>{
+        list.innerHTML+=`
+        <div>${item.name}</div>
+        `;
+    });
+
+}function restoreTrash(){
+
+    trashItems.forEach(item=>{
+        item.element.style.display="block";
+    });
+
+    trashItems=[];
+    updateTrash();
+
+}function emptyTrash(){
+
+    trashItems=[];
+
+    updateTrash();
+
+}
+
+async function loadWeather(){
+
+    if(!navigator.geolocation){
+        document.getElementById("weatherText").innerText="位置情報に対応していません";
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(async(pos)=>{
+
+        const lat=pos.coords.latitude;
+        const lon=pos.coords.longitude;
+
+        const url=
+`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto`;
+
+        const res=await fetch(url);
+        const data=await res.json();
+
+        const code=data.current.weather_code;
+
+        let icon="☀️";
+        let text="晴れ";
+
+        if(code>=1 && code<=3){
+            icon="⛅";
+            text="くもり";
+        }
+
+        if(code>=51){
+            icon="🌧️";
+            text="雨";
+        }
+
+        if(code>=71){
+            icon="❄️";
+            text="雪";
+        }
+
+        if(code>=95){
+            icon="⛈️";
+            text="雷";
+        }
+
+        document.getElementById("weatherIcon").innerHTML=icon;
+        document.getElementById("weatherText").innerHTML=
+            `${text}<br>${data.current.temperature_2m}℃`;
+
+        document.getElementById("tempMax").innerHTML=
+            `最高 ${data.daily.temperature_2m_max[0]}℃`;
+
+        document.getElementById("tempMin").innerHTML=
+            `最低 ${data.daily.temperature_2m_min[0]}℃`;
+
+    });
+
+}
+
+loadWeather();
+    </script>
+</body>
+</html>

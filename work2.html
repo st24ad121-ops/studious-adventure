@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <title>WORK // POSTER</title>
+    <link rel="stylesheet" href="work2.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="images/loglogo.png" type="image/svg+xml">
+</head>
+<body>
+    <div class="brutal-grid-bg"></div>
+
+    <!-- 戻るボタン -->
+  <a href="works.html#work2.html" class="back-btn-box">← ALL</a>
+  <!-- indexで指定できる -->
+
+    <main class="main-layout">
+        <!-- 左側：ギャラリー -->
+        <section class="gallery-container">
+            <div class="nav-wrapper">
+                <div class="image-box" id="tilt-box">
+                    <img id="main-image" src="images/mcd.png" alt="作品画像">
+                </div>
+            </div>
+
+
+        </section>
+
+        <!-- 右側：作品解説 -->
+        <section class="info-section">
+            <h1 class="work-title">MCD department poster</h1>
+            <div class="info-content">
+                <div class="label-item"><span>PROJECT</span> MCD depaartment poster</div>
+                <div class="label-item"><span>CATEGORY</span> GRAPHIC DESIGN</div>
+                <div class="label-item"><span>TOOL</span> Procreate / Illustrator</div>
+                <div class="label-desc">
+                    <span>DESCRIPTION</span>
+                    <p>私が思うコースの特徴である。人それぞれの多様さをテーマにぱっと見の印象とキャッチーにデザインを心がけて作成した作品。</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const images = ['images/mcd.png'];
+        let currentIndex = 0;
+
+        function changeImage(src, index) {
+            document.getElementById('main-image').src = src;
+            currentIndex = index;
+            document.querySelectorAll('.thumb').forEach((t, i) => t.classList.toggle('active', i === currentIndex));
+        }
+
+        function changeImageByStep(step) {
+            currentIndex = (currentIndex + step + images.length) % images.length;
+            changeImage(images[currentIndex], currentIndex);
+        }
+
+        const box = document.getElementById('tilt-box');
+        box.addEventListener('mousemove', (e) => {
+            const { left, top, width, height } = box.getBoundingClientRect();
+            const x = ((e.clientX - left) / width - 0.5) * 5;
+            const y = ((e.clientY - top) / height - 0.5) * -5;
+            box.style.transform = `perspective(1000px) rotateY(${x}deg) rotateX(${y}deg)`;
+        });
+        box.addEventListener('mouseleave', () => box.style.transform = `perspective(1000px) rotateY(0deg) rotateX(0deg)`);
+    </script>
+</body>
+</html>

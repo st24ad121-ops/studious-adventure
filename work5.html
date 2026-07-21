@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <title>WORK // Kand</title>
+    <link rel="stylesheet" href="work5.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="images/loglogo.png" type="image/svg+xml">
+</head>
+<body>
+    <div class="brutal-grid-bg"></div>
+
+    <!-- 戻るボタン -->
+  <a href="works.html#work5.html" class="back-btn-box">← ALL</a>
+
+    <main class="main-layout">
+        <!-- 左側：ギャラリー -->
+        <section class="gallery-container">
+            <div class="nav-wrapper">
+                <button class="nav-arrow left" onclick="changeImageByStep(-1)">＜</button>
+                <div class="image-box" id="tilt-box">
+                    <img id="main-image" src="images/ondzen.png" alt="作品画像" >
+                </div>
+                <button class="nav-arrow right" onclick="changeImageByStep(1)">＞</button>
+            </div>
+
+            <div class="thumbnail-container">
+                <img src="images/ondzen.png" onclick="changeImage('images/ondzen.png', 0)" class="thumb active">
+                <img src="images/ond.png" onclick="changeImage('images/ond.png', 0)" class="thumb active">
+                <img src="images/ond2.png" onclick="changeImage('images/ond2.png', 1)" class="thumb active">
+                <img src="images/ondbou.png" onclick="changeImage('images/ondbou.png', 1)" class="thumb active">
+                <img src="images/ondpo.png" onclick="changeImage('images/ondpo.png', 2)" class="thumb active">
+                <img src="images/ondsyoki.jpeg" onclick="changeImage('images/ondsyoki.jpeg', 2)" class="thumb active">
+                <img src="images/ondsyoki2.jpeg" onclick="changeImage('images/ondsyoki2.jpeg', 2)" class="thumb active">
+
+
+
+
+
+
+            </div>
+        </section>
+
+        <!-- 右側：作品解説 -->
+        <section class="info-section">
+            <h1 class="work-title">Kando</h1>
+            <div class="info-content">
+                <div class="label-item"><span>PROJECT</span> Packcage design</div>
+                <div class="label-item"><span>CATEGORY</span> Graphic</div>
+                <div class="label-item"><span>TOOL</span> Procreate / Illustrator / 棒温度計</div>
+                <div class="label-desc">
+                    <span>DESCRIPTION</span>
+                    <p>棒温度計をかんざしに見立ててパッケージデザインを制作した。温度をモチーフとしたスリット
+                      を箱の側面に施した。
+                  </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const images = ['images/ondzen.png','images/ond.png', 'images/ond2.png', 'images/ondbou.png','images/ondpo.png', 'images/ondsyoki.jpeg', 'images/ondsyoki2.jpeg'];
+        let currentIndex = 0;
+
+        function changeImage(src, index) {
+            const img = document.getElementById('main-image');
+            const box = document.getElementById('tilt-box');
+
+            //ボックス全体（画像＋枠線）を透明にする
+            box.classList.add('fade');
+
+            // 2. 0.3秒待ってから画像を差し替える
+            setTimeout(() => {
+                img.src = src;
+                currentIndex = index;
+
+                if (src === "images/ondzen.png") {
+                    img.classList.add("vertical");
+                } else {
+                    img.classList.remove("vertical");
+                }
+
+                // サムネの更新
+                document.querySelectorAll('.thumb').forEach((t, i) =>
+                    t.classList.toggle('active', i === currentIndex)
+                );
+
+                // 差し替えが終わったら透明を解除
+                box.classList.remove('fade');
+
+            }, 300);
+        }
+
+        function changeImageByStep(step) {
+            currentIndex = (currentIndex + step + images.length) % images.length;
+            changeImage(images[currentIndex], currentIndex);
+        }
+
+        const box = document.getElementById('tilt-box');
+        box.addEventListener('mousemove', (e) => {
+            const { left, top, width, height } = box.getBoundingClientRect();
+            const x = ((e.clientX - left) / width - 0.5) * 5;
+            const y = ((e.clientY - top) / height - 0.5) * -5;
+            box.style.transform = `perspective(1000px) rotateY(${x}deg) rotateX(${y}deg)`;
+        });
+        box.addEventListener('mouseleave', () => box.style.transform = `perspective(1000px) rotateY(0deg) rotateX(0deg)`);
+
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowRight") {
+                changeImageByStep(1);
+            }
+            if (e.key === "ArrowLeft") {
+                changeImageByStep(-1);
+            }
+
+        });
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,756 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #f5f5f5;
+}
+
+body.brutal-theme {
+  font-family: "MS Gothic", "Times New Roman", monospace;
+  color: #0000FF;
+}
+
+/* ── 背景の40px方眼グリッドを比例可変化 ── */
+.brutal-grid-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(to bottom, rgba(0, 0, 255, 0.2) 1px, transparent 1px),
+    linear-gradient(to right, rgba(0, 0, 255, 0.2) 1px, transparent 1px);
+  background-size: 2.78vw 2.78vw; /* 40pxをvw化し、画面の伸縮に完全同期 */
+  background-position: top left;
+}
+
+.ja {
+  font-family: "MS Gothic", monospace;
+  font-size: 0.7em;
+}
+
+
+/* ── ヘッダーエリア ── */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5.56vw; /* 80pxからvw換算 */
+  display: flex;
+  align-items: center;
+  padding: 0 2.78vw; /* 40pxからvw換算 */
+  background: transparent;
+  z-index: 1000;
+}
+
+.category-nav {
+  position: static;
+  width: auto;
+  height: auto;
+  display: flex;
+  gap: 13.89vw; /* 200pxからvw換算 */
+}
+
+
+/* ── ナビゲーションボタン（大きさを完全維持して可変） ── */
+.nav-btn {
+  position: static;
+  transform: none;
+  background: transparent;
+  border: none;
+  color: #0000FF;
+  font-family: "MS Gothic", monospace;
+  font-size: 1.11vw; /* 16pxからvw換算 */
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0.42vw 1.11vw; /* 6px 16pxからvw換算 */
+  white-space: nowrap;
+}
+
+.nav-btn.active {
+  background: #0000FF;
+  color: #D6D6D6;
+}
+
+
+/* ── メイン：3カラムグリッド構造（高さと位置をvwでロック） ── */
+main {
+  position: fixed;
+  top: 5.56vw; /* 80pxからvw換算 */
+  left: 0;
+  width: 100%;
+  height: calc(100vh - 11.11vw); /* 160px分をvw化 */
+  display: grid;
+  grid-template-columns: 28% 47% 25%;
+  background: transparent;
+  z-index: 10;
+}
+
+
+/* ── 左カラム：テキスト・情報エリア ── */
+.left-col {
+  padding: 4.17vw; /* 60pxからvw換算 */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  width: 100%;
+  overflow: visible;
+}
+
+.title-group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: visible;
+}
+
+.service-label {
+  font-size: 1.74vw; /* 25pxからvw換算 */
+  font-weight: 900;
+  margin-bottom: 1.11vw; /* 16pxからvw換算 */
+  margin-left: 1.5%;
+  letter-spacing: 0.07vw; /* 1pxからvw換算 */
+}
+
+.main-title {
+  font-size: 4.8vw; /* 元のvwをそのまま維持 */
+  font-weight: 900;
+  line-height: 0.85;
+  font-family: serif;
+  text-transform: uppercase;
+  margin-bottom: 1.67vw; /* 24pxからvw換算 */
+  white-space: nowrap;
+  overflow: visible;
+  display: block;
+  width: 100%;
+}
+
+.sub-lead {
+  font-size: 1.39vw; /* 20pxからvw換算 */
+  font-weight: 900;
+  padding-bottom: 0.56vw; /* 8pxからvw換算 */
+  border-bottom: 0.14vw solid #0000eF; /* 2pxからvw換算 */
+  display: inline-block;
+  align-self: flex-start;
+  margin-bottom: 2.78vw; /* 40pxからvw換算 */
+}
+
+.description {
+  font-family: "MS Gothic", monospace;
+  font-size: 1.39vw; /* 20pxからvw換算 */
+  line-height: 1.6;
+  font-weight: bold;
+  color: #0000FF;
+  max-width: 90%;
+  margin-bottom: 2.78vw; /* 40pxからvw換算 */
+}
+
+/* 詳細ボタンの位置と大きさを完全同期 */
+.detail-btn {
+  position: absolute;
+  bottom: 6.25vw; /* 90pxからvw換算 */
+  left: 6.94vw;   /* 100pxからvw換算 */
+  width: 12.5vw;   /* 180pxからvw換算 */
+  padding: 1.11vw 1.39vw; /* 16px 20pxからvw換算 */
+  border: 0.21vw solid #0000FF; /* 3pxからvw換算 */
+  font-size: 1.25vw; /* 18pxからvw換算 */
+  font-weight: 900;
+  background: transparent;
+  color: #0000FF !important;
+  text-decoration: none !important;
+  outline: none !important;
+}
+
+.detail-btn span {
+  font-family: monospace;
+  margin-left: 0.83vw; /* 12pxからvw換算 */
+  transition: transform 0.2s;
+}
+
+.detail-btn:hover {
+  background: #0000FF;
+  color: #D6D6D6 !important;
+  text-decoration: none !important;
+}
+
+.detail-btn:hover span {
+  transform: translateX(0.28vw); /* 4pxからvw換算 */
+}
+
+.meta-desc-box {
+  width: 100%;
+  border-left: 0.83vw solid #0000FF; /* 12pxからvw換算 */
+  background: transparent;
+  padding: 0 0 0 1.67vw; /* 24pxからvw換算 */
+}
+
+.box-spec {
+  font-size: 0.76vw; /* 11pxからvw換算 */
+  font-family: monospace;
+  font-weight: bold;
+  opacity: 0.8;
+  letter-spacing: 0.07vw; /* 1pxからvw換算 */
+}
+
+
+/* ── 中央カラム：グラフィック/ビデオ表示エリア ── */
+.center-col {
+  padding: 1.39vw; /* 20pxからvw換算 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1200px;
+  background: transparent;
+}
+
+.graphic-wrap {
+  display: inline-block;
+  max-width: 100%;
+  max-height: 80vh;
+  border: 0.21vw solid #0000FF; /* 3pxからvw換算 */
+  position: relative;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.graphic-wrap video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background-color: #D6D6D6;
+}
+
+.graphic-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.graphic-wrap img,
+.graphic-wrap video {
+  display: block;
+  max-width: 100%;
+  max-height: 80vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+
+/* ── 右カラム：ピッカーメニューエリア ── */
+.right-col-picker {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-left: 1.39vw; /* 20pxからvw換算 */
+  overflow: hidden;
+  background: transparent;
+}
+
+.picker-index-label {
+  display: none;
+  font-family: "MS Gothic", monospace;
+  font-size: 0.97vw; /* 14pxからvw換算 */
+  font-weight: 900;
+  color: #0000FF;
+  margin-bottom: 1.39vw; /* 20pxからvw換算 */
+  text-align: center;
+  user-select: none;
+}
+
+.picker-container {
+  position: relative;
+  width: 100%;
+  height: 25vw; /* 360pxからvw換算 */
+}
+
+#picker {
+  list-style: none;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+#picker li {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 4.17vw; /* 60pxからvw換算 */
+  padding: 0 1.39vw; /* 20pxからvw換算 */
+  display: flex;
+  align-items: center;
+  font-family: "Times New Roman", serif;
+  font-size: 1.94vw; /* 28pxからvw換算 */
+  font-weight: 900;
+  letter-spacing: -0.07vw; /* -1pxからvw換算 */
+  white-space: nowrap;
+  cursor: pointer;
+  z-index: 1;
+  color: #0000FF;
+  background: transparent;
+  opacity: 0.1;
+  transition: opacity 0.25s, background-color 0.25s, color 0.25s;
+}
+
+#picker li.adjacent {
+  opacity: 0.45;
+}
+
+#picker li.active {
+  opacity: 1;
+  color: #D6D6D6;
+  background-color: #0000FF;
+}
+
+.top-index-label {
+  position: absolute;
+  top: 7.64vw; /* 110pxからvw換算 */
+  left: 77%;
+  width: 47%;
+  font-family: "MS Gothic", monospace;
+  font-size: 1.6vw; /* 23pxからvw換算 */
+  font-weight: 900;
+  color: var(--main-color);
+  z-index: 5;
+  pointer-events: none;
+}
+
+
+/* ── 戻るボタン ── */
+.back-btn {
+  position: static;
+  margin-right: 20%;
+  font-family: "MS Gothic", monospace;
+  font-size: 1.11vw; /* 16pxからvw換算 */
+  font-weight: 900;
+  color: #0000FF;
+  text-decoration: none;
+  border: 0.14vw solid #0000FF; /* 2pxからvw換算 */
+  padding: 0.42vw 0.83vw; /* 6px 12pxからvw換算 */
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+.back-btn:hover {
+  background: #0000FF;
+  color: #D6D6D6;
+}
+
+
+/* ── 特大タイトル「ALL WORKS」周辺（強烈なタイポグラフィを完全維持） ── */
+.all-works-title {
+  position: absolute;
+  top: .8%;
+  letter-spacing: -1.04vw; /* -15pxからvw換算して完全に重なり比率をキープ */
+  transform: scaleX(.5);
+  transform: scaleY(1.2);
+  left: 8%;
+  font-size: 7.11vw; /* 6.4rem相当のインパクトを、画面幅比例のvwで完全固定 */
+  font-weight: 900;
+  color: #0000FF;
+  z-index: 5;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+
+/* ── フッターエリア ── */
+footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  height: 16.67vw; /* 240pxからvw換算 */
+  padding: 0 2.78vw 2.78vw 2.78vw; /* 40pxの余白をvw化 */
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  background: transparent;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.footer-progress {
+  font-family: "Times New Roman", serif;
+  font-size: 20vw; /* 元のvwをそのまま維持 */
+  font-weight: 900;
+  line-height: 0.75;
+  letter-spacing: -0.42vw; /* -6pxからvw換算して文字間の詰まり具合を固定 */
+  color: #f29323;
+  user-select: none;
+}
+
+
+/* ==========================================================================
+   【スマホ専用（767px以下）】
+   - 作品タイトル：さらにサイズアップした超巨大タイポグラフィ（32vw）
+   - サブタイトル：スリムで控えめな引き立てサイズ（2.8vw）
+   - 「もっと詳しく」ボタン：通常時（透明・青文字・青枠）➔ ホバー/タップ時（青背景・白文字）
+   - カテゴリ：小さく控えめに（3.2vw）
+   - 非表示要素（<video>や説明文等）の枠線・余白を完全削除
+   - 作品画像＆青枠線：画像本体に直接枠線を密着
+   ========================================================================== */
+@media (max-width: 767px) {
+
+  /* ── 1. 画面固定解除・縦スクロール有効化 ── */
+  html, body {
+    height: auto !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+
+  .brutal-grid-bg {
+    background-size: 6vw 6vw !important;
+  }
+
+
+  /* ── 2. ヘッダーエリア ── */
+  header {
+    position: relative !important;
+    height: auto !important;
+    padding: 4vw 4vw 2vw !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 3vw !important;
+  }
+
+  /* 「← BACK」ボタン：背景透明 */
+  .back-btn {
+    width: 100% !important;
+    margin-right: 0 !important;
+    text-align: center !important;
+    font-size: 4vw !important;
+    font-weight: 900 !important;
+    padding: 2.5vw !important;
+    border: 0.4vw solid #0000FF !important;
+    background: transparent !important;
+    color: #0000FF !important;
+  }
+
+  /* 上部カテゴリナビボタン群：背景透明 */
+  .category-nav {
+    width: 100% !important;
+    gap: 2vw !important;
+    flex-wrap: wrap !important;
+  }
+
+  .nav-btn {
+    font-size: 3.8vw !important;
+    font-weight: bold !important;
+    padding: 2.2vw 3vw !important;
+    border: 0.4vw solid #0000FF !important;
+    background: transparent !important;
+    color: #0000FF !important;
+    flex-grow: 1 !important;
+    text-align: center !important;
+  }
+
+  /* 選択中のボタンのみ青ベタ塗り */
+  .nav-btn.active {
+    background: #0000FF !important;
+    color: #FFFFFF !important;
+  }
+
+
+  /* ── 3. メインレイアウト ── */
+  main {
+    position: relative !important;
+    top: 0 !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 4vw !important;
+    gap: 2vw !important;
+    z-index: 100 !important;
+  }
+
+
+  /* 【順序1：画像エリア】 */
+  .center-col {
+    order: 1 !important;
+    width: 100% !important;
+    padding: 0 !important;
+    display: flex !important;
+    justify-content: center !important;
+    background: transparent !important;
+  }
+
+  .works-image-wrapper {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    background: transparent !important;
+  }
+
+  .graphic-wrap {
+    display: block !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    border: none !important;
+    background: transparent !important;
+    position: relative !important;
+  }
+
+  /* 表示中の画像・動画のみに青枠線をピッタリ密着 */
+  .graphic-wrap img,
+  .graphic-wrap video {
+    max-height: 50vh !important;
+    width: auto !important;
+    max-width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+    border: 0.5vw solid #0000FF !important;
+    box-sizing: border-box !important;
+    background: transparent !important;
+    margin: 0 auto !important;
+  }
+
+  /* 非表示（display: none）の画像・動画は完全に枠ごと打ち消し */
+  .graphic-wrap img[style*="display: none"],
+  .graphic-wrap video[style*="display: none"],
+  .graphic-wrap img[style*="display:none"],
+  .graphic-wrap video[style*="display:none"] {
+    display: none !important;
+    border: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+
+
+  /* ── 【順序2：テキスト情報＆「もっと詳しく」ボタン】 ── */
+  .left-col {
+    order: 2 !important;
+    width: 100% !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    position: relative !important;
+  }
+
+  /* 「もっと詳しく」ボタン（通常時：背景透明・青文字・青枠） */
+  .detail-btn {
+    order: 1 !important;
+    align-self: flex-end !important;
+    position: relative !important;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    margin-top: 10px !important;
+    margin-bottom: 20px !important;
+    width: fit-content !important;
+    padding: 8px 16px !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+    text-align: center !important;
+    background: transparent !important;
+    color: #0000FF !important;
+    border: 0.4vw solid #0000FF !important;
+    box-shadow: none !important;
+    z-index: 10 !important;
+    pointer-events: auto !important;
+    visibility: visible !important;
+    transition: background 0.2s, color 0.2s !important;
+  }
+
+  .detail-btn span {
+    margin-left: 6px !important;
+  }
+
+  /* ホバー時・タップ時（背景青・文字白） */
+  .detail-btn:hover,
+  .detail-btn:active {
+    background: #0000FF !important;
+    color: #FFFFFF !important;
+  }
+
+  .title-group {
+    order: 2 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    width: 100% !important;
+  }
+
+  /* カテゴリ（小さく控えめ：3.2vw） */
+  .service-label {
+    display: inline-block !important;
+    font-size: 3.2vw !important;
+    font-weight: bold !important;
+    color: #0000FF !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin-bottom: 1.5vw !important;
+    margin-left: 0 !important;
+    letter-spacing: 0.08em !important;
+    opacity: 0.85 !important;
+  }
+
+  /* 💡作品タイトル：限界突破の超巨大タイポグラフィ（32vw） */
+  .main-title {
+    font-family: "MS Gothic", "Hiragino Kaku Gothic ProN", monospace !important;
+    font-size: 32vw !important;         /* ★超巨大サイズ（26vw ➔ 32vw） */
+    font-weight: 900 !important;
+    color: #0000FF !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+    line-height: 0.88 !important;
+    margin-bottom: 3vw !important;
+    letter-spacing: -0.05em !important;
+  }
+
+  /* サブタイトル（控えめなサイズ：2.8vw） */
+  .sub-lead {
+    font-size: 2.8vw !important;
+    font-weight: bold !important;
+    color: #0000FF !important;
+    margin-bottom: 4vw !important;
+    padding-bottom: 0.8vw !important;
+    border-bottom: 0.3vw solid #0000FF !important;
+    display: block !important;
+    width: 100% !important;
+    opacity: 0.8 !important;
+  }
+
+  /* 説明文：青い枠線を削除 */
+  .description {
+    font-size: 4.2vw !important;
+    line-height: 1.7 !important;
+    font-weight: bold !important;
+    color: #0000FF !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-bottom: 4vw !important;
+  }
+
+  /* 中身が空要素時の安全ガード */
+  .description:empty,
+  .detail-btn:empty {
+    display: none !important;
+  }
+
+  .meta-desc-box {
+    border-left-width: 1.2vw !important;
+    padding-left: 3vw !important;
+  }
+
+  .box-spec {
+    font-size: 3.2vw !important;
+  }
+
+
+  /* ── 4. 他作品へのアクセスボタン（リストエリア） ── */
+  .right-col-picker {
+    order: 3 !important;
+    width: 100% !important;
+    height: auto !important;
+    padding: 4vw 0 !important;
+    overflow: visible !important;
+  }
+
+  .picker-index-label {
+    display: block !important;
+    font-size: 4vw !important;
+    font-weight: 900 !important;
+    margin-bottom: 3vw !important;
+    text-align: left !important;
+    opacity: 0.8;
+  }
+
+  .picker-container {
+    height: auto !important;
+    border: none !important;
+    background: transparent !important;
+    overflow: visible !important;
+  }
+
+  .picker-container::before {
+    display: none !important;
+  }
+
+  #picker {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2.5vw !important;
+    height: auto !important;
+    position: relative !important;
+    overflow: visible !important;
+    touch-action: manipulation !important;
+  }
+
+  #picker li {
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+    transform: none !important;
+    width: 100% !important;
+    height: auto !important;
+    padding: 3.5vw 4vw !important;
+    font-size: 4.2vw !important;
+    font-family: "MS Gothic", monospace !important;
+    font-weight: bold !important;
+    border: 0.4vw solid #0000FF !important;
+    background-color: transparent !important;
+    color: #0000FF !important;
+    opacity: 1 !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-start;
+    white-space: normal !important;
+    transition: all 0.2s ease;
+    box-shadow: none !important;
+  }
+
+  #picker li.adjacent {
+    opacity: 1 !important;
+  }
+
+  #picker li.active {
+    opacity: 1 !important;
+    color: #FFFFFF !important;
+    background-color: #0000FF !important;
+    font-size: 4.5vw !important;
+    font-weight: 900 !important;
+  }
+
+
+  /* ── 5. 背景テキスト・フッター設定 ── */
+  .all-works-title,
+  .top-index-label {
+    display: none !important;
+  }
+
+  footer {
+    position: relative !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    padding: 8vw 4vw 12vw 4vw !important;
+    justify-content: center !important;
+    align-items: center !important;
+    pointer-events: none !important;
+  }
+
+  .footer-progress {
+    font-size: 16vw !important;
+    letter-spacing: -0.3vw !important;
+    pointer-events: none !important;
+  }
+}

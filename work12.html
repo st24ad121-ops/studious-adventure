@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <title>WORK //10×10</title>
+    <link rel="stylesheet" href="work12.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="images/loglogo.png" type="image/svg+xml">
+</head>
+<body>
+    <div class="brutal-grid-bg"></div>
+
+    <!-- 戻るボタン -->
+    <a href="works.html#work12.html" class="back-btn-box">← ALL</a>
+
+    <main class="main-layout">
+        <!-- 左側：ギャラリー -->
+        <section class="gallery-container">
+            <div class="nav-wrapper">
+                <button class="nav-arrow left" onclick="changeImageByStep(-1)">＜</button>
+                <div class="image-box" id="tilt-box">
+                    <img id="main-image" src="images/1010.png" alt="作品画像" class="tyousei">
+                </div>
+                <button class="nav-arrow right" onclick="changeImageByStep(1)">＞</button>
+            </div>
+
+            <!-- 💡 インデックスを 0, 1 に修正 / 初期アクティブを1枚目のみに変更 -->
+            <div class="thumbnail-container">
+                <img src="images/1010.png" onclick="changeImage('images/1010.png', 0)" class="thumb active">
+                <img src="images/1010.jpeg" onclick="changeImage('images/1010.jpeg', 1)" class="thumb">
+            </div>
+        </section>
+
+        <!-- 右側：作品解説 -->
+        <section class="info-section">
+            <h1 class="work-title">じゅうかけるじ ゅう</h1>
+            <div class="info-content">
+                <div class="label-item"><span>PROJECT</span> 10×10</div>
+                <div class="label-item"><span>CATEGORY</span>Book</div>
+                <div class="label-item"><span>TOOL</span> Indesign</div>
+                <div class="label-desc">
+                    <span>DESCRIPTION</span>
+                    <p>春休み課題。興味のある項目を10個集めて自分なりの視点で考えまとめ一冊の本とした。</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 💡 JS処理エリア -->
+    <script>
+        const images = ['images/1010.png', 'images/1010.jpeg'];
+        let currentIndex = 0;
+        let isFading = false; // 連続クリック防止用フラグ
+
+        // 💡 画像切り替え（フェード演出付き）
+        function changeImage(src, index) {
+            if (isFading) return; // アニメーション中は連打を無視
+
+            const mainImage = document.getElementById('main-image');
+
+            // 既に同じ画像が表示されている場合は何もしない
+            if (mainImage.getAttribute('src') === src && currentIndex === index) return;
+
+            isFading = true;
+            currentIndex = index;
+
+            // サムネイルの枠線(active)を即座に切り替え
+            document.querySelectorAll('.thumb').forEach((t, i) => {
+                t.classList.toggle('active', i === currentIndex);
+            });
+
+            // 1. 画像を透明にする (CSSの .fade クラスを付与)
+            mainImage.classList.add('fade');
+
+            // 2. 300ms（CSSのtransition時間）待ってから画像差し替え ➔ フェードイン
+            setTimeout(() => {
+                mainImage.src = src;
+                mainImage.classList.remove('fade');
+                isFading = false;
+            }, 300);
+        }
+
+        // 左右矢印用ステップ切り替え
+        function changeImageByStep(step) {
+            let newIndex = (currentIndex + step + images.length) % images.length;
+            changeImage(images[newIndex], newIndex);
+        }
+
+        // 3D Tilt エフェクト
+        const box = document.getElementById('tilt-box');
+        box.addEventListener('mousemove', (e) => {
+            const { left, top, width, height } = box.getBoundingClientRect();
+            const x = ((e.clientX - left) / width - 0.5) * 5;
+            const y = ((e.clientY - top) / height - 0.5) * -5;
+            box.style.transform = `perspective(1000px) rotateY(${x}deg) rotateX(${y}deg)`;
+        });
+        box.addEventListener('mouseleave', () => {
+            box.style.transform = `perspective(1000px) rotateY(0deg) rotateX(0deg)`;
+        });
+
+        // キーボードの左右キーで画像切り替え
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowRight") {
+                changeImageByStep(1);
+            }
+            if (e.key === "ArrowLeft") {
+                changeImageByStep(-1);
+            }
+        });
+    </script>
+</body>
+</html>

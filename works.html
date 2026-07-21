@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALLWORKS</title>
+  <link rel="icon" href="images/loglogo.png" type="image/svg+xml">
+  <link rel="stylesheet" href="works.css">
+</head>
+<body class="brutal-theme">
+  <div class="brutal-grid-bg"></div>
+
+  <header>
+    <!-- 13行目付近のバックボタンを修正 -->
+<a href="index.html#works" class="back-btn">← BACK</a>
+
+    <nav class="category-nav">
+      <button class="nav-btn" data-target="ANIMATION">あにめ</button>
+      <button class="nav-btn" data-target="GRAPHIC">ぐらふぃっく</button>
+      <button class="nav-btn" data-target="PHOTO">しゃしん</button>
+      <button class="nav-btn" data-target="BOOK">ほん</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="top-index-label">ALL WORKS　↓</div>
+
+    <section class="left-col">
+      <div class="title-group">
+        <p class="service-label" id="category"></p>
+        <h1 class="main-title" id="title"></h1>
+        <div class="sub-lead" id="subTitle"></div>
+        <p class="description" id="description"></p>
+      </div>
+      <a href="#" class="detail-btn" id="detailLink">もっとくわしく <span>→</span></a>
+    </section>
+
+
+
+
+    <section class="center-col">
+      <div class="works-image-wrapper">
+        <div class="graphic-wrap">
+          <img id="workImage" src="" alt="Work Image">
+          <video id="workVideo" style="display:none;" loop muted playsinline>
+            <source src="" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="right-col-picker">
+      <div class="picker-container">
+        <ul id="picker"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-progress" id="footerProgress"></div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/Observer.min.js"></script>
+  <script src="works.js"></script>
+
+</body>
+</html>

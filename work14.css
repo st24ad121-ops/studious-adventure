@@ -1,0 +1,505 @@
+/* ==========================================================================
+   1. 基本スタイル / PCレイアウト (ビューポート連動ベース)
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #f5f5f5;
+  color: #0000FF;
+  font-family: "MS Gothic", monospace;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.brutal-grid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(rgba(0, 0, 255, 0.05) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(0, 0, 255, 0.05) 1px, transparent 1px);
+  background-size: 2.78vw 2.78vw;
+}
+
+/* 固定ボタン（戻る / すべて） */
+.back-btn-box,
+.all-btn-box {
+  position: fixed;
+  top: 2.08vw;
+  left: 2.08vw;
+  padding: 0.56vw 1.11vw;
+  border: 0.14vw solid #0000FF;
+  text-decoration: none;
+  color: #0000FF;
+  font-weight: bold;
+  font-size: 1.22vw;
+  font-family: "MS Gothic", monospace;
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+  transition: all 0.2s ease;
+  z-index: 100;
+}
+
+.back-btn-box:hover,
+.all-btn-box:hover {
+  background-color: #0000FF;
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+/* メインレイアウト */
+.main-layout {
+  display: grid;
+  grid-template-columns: 1fr 34.72vw;
+  height: 100%;
+  padding: 5.56vw 4.17vw;
+  gap: 6.94vw;
+  align-items: start;
+}
+
+/* 左側：ギャラリーエリア */
+.gallery-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.74vw;
+  margin-top: 3.47vw;
+  margin-left: 4.86vw;
+  position: relative;
+}
+
+.all-works-title {
+  position: absolute;
+  top: -12%;
+  left: 0;
+  font-size: 6.67vw;
+  font-weight: 900;
+  color: #0000FF;
+  opacity: 0.3;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 5;
+}
+
+.nav-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-box {
+  width: fit-content;
+  height: fit-content;
+  border: 0.28vw solid #0000FF;
+  padding: 0;
+  background: transparent;
+  display: flex;
+  line-height: 0;
+  overflow: hidden;
+  transition: transform 0.1s ease-out;
+  transform-style: preserve-3d;
+}
+
+/* 通常画像サイズ (大きめに調整) */
+.image-box img {
+  max-width: 80vh;
+  max-height: 80vh;
+  object-fit: contain;
+  display: block;
+  transition: max-height 0.2s ease, max-width 0.2s ease;
+}
+
+/* 調整用画像サイズ */
+.image-box img.tyousei {
+  max-width: 42vw;
+  max-height: 42vw;
+}
+
+.nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 4.44vw;
+  color: #0000FF;
+  z-index: 10;
+}
+
+.nav-arrow.left { left: -5.56vw; }
+.nav-arrow.right { right: -5.56vw; }
+
+.thumbnail-container {
+  display: flex;
+  gap: 1.39vw;
+  justify-content: center;
+}
+
+.thumb {
+  width: 5.9vw;
+  height: 5.9vw;
+  border: 0.21vw solid #0000FF;
+  cursor: pointer;
+  opacity: 0.4;
+  object-fit: contain;
+  background-color: #fff;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.thumb.active {
+  opacity: 1;
+  border-width: 0.28vw;
+}
+
+/* 右側：作品情報エリア */
+.info-section {
+  transform: scale(1.1);
+  transform-origin: top left;
+  margin-left: -2.78vw;
+}
+
+.work-title {
+  font-family: "Yu Mincho", serif;
+  font-size: 5vw;
+  margin-bottom: 3.47vw;
+  line-height: 0.9;
+  word-break: break-all;
+}
+
+.info-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2.43vw;
+  font-family: "Helvetica", monospace;
+  color: #0000FF;
+}
+
+.label-item,
+.label-desc {
+  width: 31.25vw;
+}
+
+.label-item {
+  display: flex;
+  gap: 1.74vw;
+  font-size: 1.67vw;
+  color: #0000FF;
+  border-bottom: 0.21vw solid #0000FF;
+  padding-bottom: 1.04vw;
+  font-family: "Helvetica", monospace;
+}
+
+.label-item span {
+  font-weight: 400;
+  width: 9.03vw;
+  font-size: 1vw;
+  opacity: 0.6;
+  color: #0000FF;
+  flex-shrink: 0;
+}
+
+/* DESCRIPTIONエリア */
+.label-desc {
+  margin-top: -1.04vw;
+}
+
+.label-desc span {
+  font-size: 1vw;
+  opacity: 0.6;
+  font-weight: 400;
+  display: inline-block;
+  margin-bottom: 0.69vw;
+  font-family: "Helvetica", monospace;
+}
+
+.label-desc p,
+.description {
+  width: 100%;
+  font-size: 1.78vw;
+  line-height: 1.6;
+  font-family: "MS Gothic", monospace;
+  font-weight: 100;
+  color: #0000FF;
+  opacity: 0.8;
+  letter-spacing: 0.05em;
+  word-break: break-all;
+}
+
+#tilt-box {
+  transition: opacity 0.3s ease-in-out;
+  opacity: 1;
+}
+
+#tilt-box.fade {
+  opacity: 0;
+}
+
+
+/* ==========================================================================
+   2. フルスクリーン・大型モニター用上限キャップ設定 (1440px以上)
+   ========================================================================== */
+@media (min-width: 1440px) {
+  .brutal-grid-bg {
+    background-size: 40px 40px;
+  }
+
+  .back-btn-box,
+  .all-btn-box {
+    top: 30px;
+    left: 30px;
+    padding: 8px 16px;
+    border-width: 2px;
+    font-size: 1.1rem;
+  }
+
+  .main-layout {
+    grid-template-columns: 1fr 500px;
+    padding: 80px 60px;
+    gap: 100px;
+  }
+
+  .gallery-container {
+    gap: 25px;
+    margin-top: 50px;
+    margin-left: 70px;
+  }
+
+  .all-works-title {
+    font-size: 6rem;
+  }
+
+  .image-box {
+    border-width: 4px;
+  }
+
+  /* 大画面時も大きめに指定 */
+  .image-box img {
+    max-width: 660px;
+    max-height: 780px;
+  }
+
+  .image-box img.tyousei {
+    max-width: 580px;
+    max-height: 580px;
+  }
+
+  .nav-arrow {
+    font-size: 4rem;
+  }
+  .nav-arrow.left { left: -80px; }
+  .nav-arrow.right { right: -80px; }
+
+  .thumbnail-container {
+    gap: 20px;
+  }
+
+  .thumb {
+    width: 85px;
+    height: 85px;
+    border-width: 3px;
+  }
+
+  .thumb.active {
+    border-width: 4px;
+  }
+
+  .info-section {
+    margin-left: -40px;
+  }
+
+  .work-title {
+    font-size: 4.5rem;
+    margin-bottom: 50px;
+  }
+
+  .info-content {
+    gap: 35px;
+  }
+
+  .label-item,
+  .label-desc {
+    width: 450px;
+  }
+
+  .label-item {
+    gap: 25px;
+    font-size: 1.5rem;
+    border-bottom-width: 3px;
+    padding-bottom: 15px;
+  }
+
+  .label-item span {
+    width: 130px;
+    font-size: 0.9rem;
+  }
+
+  .label-desc {
+    margin-top: -15px;
+  }
+
+  .label-desc span {
+    font-size: 1.1rem;
+  }
+
+  .label-desc p,
+  .description {
+    width: 100%;
+    font-size: 1.6rem;
+  }
+}
+
+
+/* ==========================================================================
+   3. スマートフォン用 縦並び＆文字回り込みレスポンシブ設定 (767px以下)
+   ========================================================================== */
+@media (max-width: 767px) {
+  body {
+    height: auto !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+
+  .back-btn-box,
+  .all-btn-box {
+    top: 4vw !important;
+    left: 4vw !important;
+    padding: 1.5vw 3vw !important;
+    border-width: 0.4vw !important;
+    font-size: 3.5vw !important;
+  }
+
+  .main-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 18vw 4vw 12vw !important;    /* ★画像表示域確保のため上余白・横幅を少し詰めました */
+    gap: 8vw !important;
+    height: auto !important;
+  }
+
+  .gallery-container {
+    margin-top: 0 !important;
+    margin-left: 0 !important;
+    width: 100% !important;
+    gap: 4vw !important;
+  }
+
+  .all-works-title {
+    top: -10vw !important;
+    font-size: 13vw !important;
+  }
+
+  .nav-wrapper {
+    width: 100% !important;
+    height: auto !important;
+    display: flex !important;
+    justify-content: center !important;
+  }
+
+  .image-box {
+    width: fit-content !important;
+    height: fit-content !important;
+    max-width: 100% !important;
+    justify-content: center !important;
+    border-width: 0.6vw !important;
+  }
+
+  /* 💡 スマホ時の画像を画面いっぱいに超拡大 (45vh ➔ 60vh) */
+  .image-box img {
+    max-width: 100% !important;
+    max-height: 60vh !important;           /* ★高さを大幅に拡大 */
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+
+  /* 💡 調整用画像も拡大 (36vh ➔ 48vh) */
+  .image-box img.tyousei {
+    max-height: 48vh !important;           /* ★調整画像の高さ上限もアップ */
+  }
+
+  .nav-arrow {
+    font-size: 8vw !important;
+  }
+  .nav-arrow.left { left: -2vw !important; }
+  .nav-arrow.right { right: -2vw !important; }
+
+  .thumbnail-container {
+    width: 100% !important;
+    gap: 3vw !important;
+  }
+
+  .thumb {
+    width: 13vw !important;
+    height: 13vw !important;
+    border-width: 0.4vw !important;
+  }
+
+  .thumb.active {
+    border-width: 0.6vw !important;
+  }
+
+  .info-section {
+    transform: none !important;
+    margin-left: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  .work-title {
+    font-size: 8.5vw !important;
+    margin-bottom: 6vw !important;
+    line-height: 1.1 !important;
+  }
+
+  .info-content {
+    gap: 5vw !important;
+  }
+
+  .label-item,
+  .label-desc,
+  .label-desc p,
+  .description {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .label-item {
+    gap: 4vw !important;
+    font-size: 4vw !important;
+    border-bottom-width: 0.4vw !important;
+    padding-bottom: 2.5vw !important;
+  }
+
+  .label-item span {
+    width: 22vw !important;
+    font-size: 2.8vw !important;
+  }
+
+  .label-desc {
+    margin-top: 0 !important;
+  }
+
+  .label-desc span {
+    font-size: 2.8vw !important;
+    margin-bottom: 2vw !important;
+    display: inline-block !important;
+  }
+
+  .label-desc p,
+  .description {
+    font-size: 3.8vw !important;
+    line-height: 1.7 !important;
+  }
+}

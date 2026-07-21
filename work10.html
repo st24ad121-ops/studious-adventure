@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <title>WORK // TOUSHI</title>
+    <link rel="stylesheet" href="work10.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="images/loglogo.png" type="image/svg+xml">
+</head>
+<body>
+    <div class="brutal-grid-bg"></div>
+
+<a href="works.html#work10.html" class="back-btn-box">← ALL</a>
+
+    <main class="main-layout">
+        <!-- 左側：ギャラリー -->
+        <section class="gallery-container">
+            <div class="nav-wrapper">
+                <button class="nav-arrow left" onclick="changeImageByStep(-1)">＜</button>
+                <div class="image-box" id="tilt-box">
+                    <img id="main-image" src="images/tousi.png" alt="作品画像">
+                </div>
+                <button class="nav-arrow right" onclick="changeImageByStep(1)">＞</button>
+            </div>
+
+            <div class="thumbnail-container">
+                <img src="images/tousi.png" onclick="changeImage('images/tousi.png', 0)" class="thumb active">
+                <img src="images/tousi2.png" onclick="changeImage('images/tousi2.png', 1)" class="thumb">
+            </div>
+        </section>
+
+        <!-- 右側：作品解説 -->
+        <section class="info-section">
+            <h1 class="work-title">盗視</h1>
+            <div class="info-content">
+                <div class="label-item"><span>PROJECT</span> ファウンドフォト</div>
+                <div class="label-item"><span>CATEGORY</span> Book</div>
+                <div class="label-item"><span>TOOL</span>  新聞/ Illustrator</div>
+                <div class="label-desc">
+                    <span>DESCRIPTION</span>
+                    <p>新聞紙の写真のみから作成した写真集。
+                      撮る側の視線」に注目し、こっそり隠れて撮影しているかのような写真を集めた。全体を通して不穏さを感じるように構成した。
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const images = ['images/tousi.png', 'images/tousi2.png'];
+        let currentIndex = 0;
+
+        function changeImage(src, index) {
+            const img = document.getElementById('main-image');
+            const box = document.getElementById('tilt-box');
+
+
+            box.classList.add('fade');
+
+
+            setTimeout(() => {
+                img.src = src;
+                currentIndex = index;
+
+                if (src === "images/tousi.png") {
+                    img.classList.add("vertical");
+                } else {
+                    img.classList.remove("vertical");
+                }
+
+
+                document.querySelectorAll('.thumb').forEach((t, i) =>
+                    t.classList.toggle('active', i === currentIndex)
+                );
+
+          
+                box.classList.remove('fade');
+
+            }, 300);
+        }
+
+        function changeImageByStep(step) {
+            currentIndex = (currentIndex + step + images.length) % images.length;
+            changeImage(images[currentIndex], currentIndex);
+        }
+
+        const box = document.getElementById('tilt-box');
+        box.addEventListener('mousemove', (e) => {
+            const { left, top, width, height } = box.getBoundingClientRect();
+            const x = ((e.clientX - left) / width - 0.5) * 5;
+            const y = ((e.clientY - top) / height - 0.5) * -5;
+            box.style.transform = `perspective(1000px) rotateY(${x}deg) rotateX(${y}deg)`;
+        });
+        box.addEventListener('mouseleave', () => box.style.transform = `perspective(1000px) rotateY(0deg) rotateX(0deg)`);
+
+
+document.addEventListener("keydown", (e) => {
+    // if (e.repeat) return;
+
+    if (e.key === "ArrowRight") {
+        changeImageByStep(1);
+    }
+
+    if (e.key === "ArrowLeft") {
+        changeImageByStep(-1);
+    }
+});
+    </script>
+</body>
+</html>

@@ -1,0 +1,2810 @@
+body {
+    background: #0000ef;
+    color: white;
+    overflow-x: hidden;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    font-family: "noto-sans-cjk-jp";
+}
+
+body::-webkit-scrollbar {
+    display: none;
+}
+
+
+
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 0.7vw 2vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background: rgba(0, 0, 239, 1);
+    /* backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px); */
+    z-index: 999;
+
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    margin-left: 0 !important;
+    gap: 0.8vw;
+    text-decoration: none;
+    color: inherit;
+}
+
+.logo {
+    width: 2.8vw;
+    height: 2.8vw;
+    animation: rotate 4s linear infinite;
+    /* 四秒かけて一周回転 */
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.logojp {
+    margin-left: 0;
+    font-size: 1.15vw;
+    white-space: nowrap;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg) translateZ(0);
+    }
+    to {
+        transform: rotate(360deg) translateZ(0);
+    }
+}
+
+
+
+nav {
+    display: flex;
+    margin-top: 0.5vw !important;
+}
+
+nav a {
+    letter-spacing: -0.05em;
+}
+
+.nav-item {
+    position: relative;
+    font-size: 1.15vw;
+    width: auto;
+    min-width: 7vw;
+    height: 1.6vw;
+    overflow: hidden;
+    display: block;
+    color: white;
+    text-decoration: none;
+    font-family: "noto-sans-cjk-jp";
+
+}
+
+.nav-en {
+    position: absolute;
+    top: 0;
+    left: 3vw;
+    transition: .4s ease;
+}
+
+.nav-jp {
+    position: absolute;
+    top: 100%;
+    left: 2.3vw;
+    font-size: 0.8vw;
+    transition: .4s ease;
+}
+
+
+.nav-item:hover .nav-en {
+    transform: translateY(-100%) rotateX(90deg);
+}
+
+.nav-item:hover .nav-jp {
+    transform: translateY(-100%);
+}
+
+
+
+/* ヒーローについて */
+
+
+.hero {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden !important;
+}
+/* 基準 */
+.hero-content {
+    position: relative;
+    top: 4vw;
+    width: 100vw;
+}
+
+/* ヒーローの文字たち */
+.hero-copy {
+    font-family: "STIX Two Text";
+    font-size: 13.6vw;
+    letter-spacing: -0.04em;
+    transform-origin: left center;
+    white-space: nowrap;
+    line-height: 1;
+    margin-left: 1.3vw;
+    margin-top: 1.1vw;
+    transform: scaleX(.5) scaleY(1.3) translateY(0px);
+}
+
+.first-name,
+.last-name {
+    font-family: "Inter", "Helvetica Neue", sans-serif;
+    font-size: 22.07vw;
+    font-weight: 700;
+    letter-spacing: -0.09em;
+}
+
+.first-name {
+    line-height: .8;
+    position: relative;
+    top: -0.7vw;
+}
+
+.last-name {
+    position: absolute;
+    right: 2vw;
+    bottom: -8.6vw;
+    width: 100%;
+    text-align: right;
+}
+
+.hero-jp {
+    font-family: "Noto Sans JP";
+    font-size: 7.5vw;
+    line-height: 1.2;
+    text-align: left;
+    margin-left: 1.8vw;
+    margin-top:-0.8vw;
+    white-space: nowrap;
+}
+
+.line1,
+.line2 {
+    display: block;
+}
+
+.line2 {
+    text-indent: .1em;
+    margin-top: 1.5vw;
+}
+
+.highlight {
+    color: black;
+    padding: 0 0.1em;
+    display: inline-block !important;
+    position: relative !important;
+    overflow: visible !important;
+    z-index: 1 !important;
+}
+
+.highlight::before {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    width: 100% !important;
+    background: yellow !important;
+    z-index: -1 !important;
+    top: 0.13em !important;
+    height:1.05em !important; /* 黄色ハイライト縦の厚み*/
+}
+
+
+/* テキスト要素に関して */
+.graphic-jp,
+.book-design,
+.graphic-design,
+.photography,
+.animation,
+.photo-jp,
+.book-jp,
+.movie-jp,
+.task-jp,
+.about-jp {
+    font-family: "Noto Sans JP";
+    transform: scaleX(.65) scaleY(1.2);
+    white-space: nowrap;
+}
+
+
+.book-design,
+.graphic-design,
+.photography,
+.animation {
+    position: absolute;
+    font-size: 2.23vw;
+}
+
+
+.graphic-jp,
+.photo-jp,
+.book-jp,
+.movie-jp,
+.task-jp {
+    position: absolute;
+    font-size: 2.54vw;
+}
+
+
+.book-design {
+    top: 17.5vw;
+    right: 20vw;
+}
+
+.graphic-design {
+    top: 20vw;
+    right: 9vw;
+}
+
+.photography {
+    top: 22.8vw;
+    right: 5vw;
+}
+
+.animation {
+    top: 27.48vw;
+    right: 8vw;
+}
+
+.graphic-jp {
+    top: 9.85vw;
+    right: 3.86vw;
+}
+
+.photo-jp {
+    top: 23.9vw;
+    right: 18vw;
+}
+
+.book-jp {
+    top: 28.4vw;
+    right: 17vw;
+}
+
+.movie-jp {
+    top: 33vw;
+    right: 10vw;
+}
+
+.task-jp {
+    top: 36.3vw;
+    right: 19vw;
+}
+
+.about-jp {
+    position: absolute;
+    top: 39vw;
+    left: 46vw;
+    font-size: 2vw;
+}
+
+.what-am-i {
+    position: absolute;
+    top: 44vw;
+    left: 32vw;
+    font-family: "Inter", "Helvetica Neue", sans-serif;
+    font-size: 2.35vw;
+    transform: scaleX(.68);
+    white-space: nowrap;
+}
+
+
+
+
+.scroll-guide {
+    position: absolute;
+    top: 49.5%;
+    right: 1vw;
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+    font-size: 2.28vw;
+    letter-spacing: 0.14em;
+    font-family: "noto-sans-cjk-jp";
+}
+
+.scroll-jp {
+    position: absolute;
+    top: 50%;
+    right: 0.8vw;
+    transform: translateY(-50%) rotate(-270deg);
+    font-size: 1.68vw;
+    font-family: "noto-sans-cjk-jp";
+}
+
+
+/* さくひんぐんにかんして */
+.works-kana {
+    font-size: 30px;
+}
+
+.works-title-wrap {
+    display: flex;
+    align-items: flex-end;
+    gap: 40px;
+}
+
+.works-title {
+    font-family: "itc-bodoni-seventytwo-pro";
+    line-height: .8;
+    margin-top: 80px;
+    white-space: nowrap;
+}
+
+.works-title .char-w {
+    margin-right: -0.34em;
+}
+
+.works-title .char-o {
+    margin-right: -0.35em;
+}
+
+.works-title .char-r {
+    margin-right: -0.3em;
+}
+
+.works-title .char-s {
+    position: relative;
+    left: -0.415em;
+}
+
+.works-line {
+    width: 100%;
+    height: 2px;
+    background: #0000ef;
+    margin: 30px 0;
+    margin-top: 10px;
+}
+
+
+/* 作品しゃしんについて */
+.works-category {
+    position: relative;
+    width: 100%;
+    height: 3.67vw;
+    margin-bottom: 1vw;
+}
+
+.about-gra,
+.about-book,
+.about-photo,
+.about-anime {
+    position: absolute;
+    font-family: "Space Mono";
+    font-size: 1.13vw;
+    color: #0000ef;
+    text-decoration: none;
+    background: none;
+    cursor: pointer;
+    padding: 0.1vw 0.5vw;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+    white-space: nowrap;  /* ボタン内の文字が意図せず改行されるのを防止する */
+}
+
+.about-gra:hover,
+.about-book:hover,
+.about-photo:hover,
+.about-anime:hover {
+    background-color: #0000ef;
+    color: #ffffff;
+    border-color: #0000ef;
+}
+
+
+.about-gra {
+    top: -1.8vw;
+    left: 6vw;
+}
+
+.about-book {
+    top: -0.1vw;
+    left: 13.5vw;
+}
+
+.about-photo {
+    top: 1.3vw;
+    left: 21vw;
+}
+
+.about-anime {
+    top: 2.2vw;
+    left: 29vw;
+}
+
+.about-title .char-a {
+    margin-right: -0.32em;
+}
+
+.about-title .char-b {
+    margin-right: -0.3em;
+}
+
+.about-title .char-o {
+    margin-right: -0.32em;
+}
+
+.about-title .char-u {
+    margin-right: -0.26em;
+}
+
+
+/* さくひんのスライウダー */
+.view-all-container {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    padding: 0.69vw 4%;
+    margin-top: -3.47vw;
+    background: transparent;
+}
+
+/* ボタン本に関して*/
+.view-all {
+    position: relative;
+    display: inline-flex;
+    width: fit-content;
+    padding: 0.56vw 1.11vw;
+    border: 0.12vw solid #0000FF;
+    text-decoration: none;
+    color: #0000FF;
+    font-weight: bolder;
+    font-size: 1.11vw;
+    align-items: center;
+    background-color: transparent;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-family: "noto-sans-cjk-jp";
+}
+
+/* ホバーじのの色彩に関して */
+.view-all:hover {
+    background-color: #0000ef;
+    color: #ffffff;
+    border-color: #0000ef;
+}
+
+.works-slider {
+    width: 100%;
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    align-items: flex-start;
+
+}
+
+.works-section {
+    position: sticky;
+    top: 10px;
+    min-height: 100vh;
+    padding: 20px 4% 0px;
+    overflow: visible;
+    background: #f5f5f5;
+    color: #0000ef;
+    background-image:
+        linear-gradient(rgba(0,0,239,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,239,.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+.works-slider::-webkit-scrollbar {
+    display: none;
+}
+
+.work-card {
+    min-width: clamp(280px, 30vw, 420px);
+    overflow: hidden;
+    border: 2px solid #ffffFF;
+    border-radius: 16px;
+}
+
+.work-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/10;
+    overflow: hidden;
+    margin-top: 0;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+.iti {
+    transform: translateY(-3px);
+}
+
+.click-label {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 14px;
+    letter-spacing: 2px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: .3s ease;
+    font-family: "Space Mono";
+}
+
+.work-card:hover .click-label {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.work-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+    cursor: pointer;
+}
+
+.work-link {
+    display: block;
+}
+
+.work-link img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.work-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+    transition: .5s ease;
+}
+
+.work-card:hover img {
+    transform: scale(1.05);
+}
+
+.click-hint {
+    position: absolute;
+    right: 16px;
+    bottom: 14px;
+    font-family: "Space Mono";
+    font-size: 14px;
+    letter-spacing: 1px;
+    opacity: 0;
+    transform: translateY(5px);
+    transition: .3s ease;
+    pointer-events: none;
+}
+
+/* hover表示 */
+.work-card:hover .click-hint {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.work-card:last-child {
+    margin-right: 40px;
+}
+
+.work-overlay {
+    position: absolute;
+    pointer-events: none;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+    background: linear-gradient(transparent, rgba(0,0,0,.75));
+    opacity: 0;
+    transform: translateY(20px);
+    transition: .4s ease;
+    color: white;
+}
+
+.work-overlay h3 {
+    font-family: "Inter", "Helvetica Neue", sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.work-overlay p {
+    font-family: "Space Mono";
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.work-card:hover .work-overlay {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.work-info {
+    margin-top: 10px;
+    color: white;
+    margin-left: 8px;
+    font-family: "Noto Sans JP";
+}
+
+
+/* カスタムしたスクロール */
+.scrollbar {
+    width: 97%;
+    height: 7px;
+    background: #d8d8ff;
+    border-radius: 999px;
+    position: relative;
+    margin-top: 20px;
+    overflow: hidden;
+}
+
+.scrollbar-thumb {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 20%;
+    height: 100%;
+    background: #0000ef;
+    border-radius: 0px;
+    border-right: 2px solid #f5f5f5;
+    cursor: grab;
+    touch-action: none;
+}
+
+#typing-text::after {
+    content: "|";
+    color: white;
+    margin-left: 2px;
+    animation: blink 0.7s steps(1) infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+#typing-text {
+    display: inline-block;
+    min-width: 6ch;
+}
+
+/* カーソルの棒に関して */
+#typing::after {
+    content: "";
+    display: inline-block;
+    width: 8px; /* カーソルの横幅 */
+    height: 0.9em; /* 縦幅を調整 */
+    background-color: black;
+    margin-left: 12px; /* 文字との隙間 */
+    position: relative;
+    top: 9px; /* カーソルの上下の位置 */
+    animation: blink 0.7s steps(1) infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.about {
+    width: 100%;
+    padding: 20px 5% 0px;
+    color: #0000ef;
+    margin: 0;
+    background-color: #d9d9d9;
+    /* グリッド */
+    background-image:
+        linear-gradient(rgba(0,0,0,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+
+/* タイトル部分 */
+.about-kana {
+    font-size: 30px;
+}
+
+.about-title-wrap {
+    display: flex;
+    align-items: flex-end;
+    gap: 40px;
+}
+
+.about-title {
+    font-family: "itc-bodoni-seventytwo-pro";
+    line-height: .8;
+    margin-top: 80px;
+}
+
+.about-desc {
+    font-size: 2.57vw; /* 37pxからvw換算 */
+    margin-left: 4%;
+    white-space: nowrap !important;
+}
+
+
+/* 横線 */
+.about-line {
+    width: 100%;
+    height: 2px;
+    background: #0000ff;
+    margin-top: 10px;
+}
+
+
+/* サブコピー */
+.about-sub {
+    font-family: "Space Mono";
+    font-size: 18px;
+    margin-top: 20px;
+}
+
+
+/* 本文 */
+.about-text {
+    max-width: 900px;
+    margin-top: 120px;
+    transform: translateY(-70px);
+    font-family: "noto-sans-cjk-jp";
+}
+
+.about-text h2 {
+    font-size: clamp(32px, 8vw, 77px);
+    font-weight: 400;
+    margin-bottom: 48px;
+}
+
+.about-text p {
+    font-size: clamp(18px, 4vw, 50px);
+    line-height: 1.8;
+    font-weight: 300;
+}
+
+
+/* こんたくと */
+.contact-section {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    min-height: 100vh !important;
+    padding: 100px 0px 0px !important;
+    background-color: #b3b3b3;
+    background-image:
+        linear-gradient(rgba(0,0,0,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+    color: #0000ef;
+}
+
+.contact-wrapper {
+    padding: 0px 4% 0 !important;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.contact-title-wrap {
+    display: flex;
+    align-items: flex-end;
+    gap: 40px;
+}
+
+.contact-title {
+    font-family: "itc-bodoni-seventytwo-pro";
+    font-size: clamp(120px, 20vw, 290px);
+    line-height: .8;
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+.contact-title .char-c1 {
+    margin-right: -0.32em;
+}
+
+.contact-title .char-o1 {
+    margin-right: -0.3em;
+}
+
+.contact-title .char-n {
+    margin-right: -0.26em;
+}
+
+.contact-title .char-t1 {
+    margin-right: -0.43em;
+}
+
+.contact-title .char-a1 {
+    margin-right: -0.44em;
+}
+
+.contact-title .char-c2 {
+    margin-right: -0.23em;
+}
+
+.contact-desc {
+    font-size: 2.57vw; /* 37pxからvw換算 */
+    margin-left: 3%;
+    white-space: nowrap !important;
+}
+
+.contact-line {
+    width: 100%;
+    height: 2px;
+    background: #0000ef;
+    margin: 30px 0;
+    margin-top: 10px;
+}
+
+
+/* アコーディオンんに冠して */
+.accordion {
+    border-top: 1px solid rgba(0, 0, 239, 0.2);
+}
+
+.accordion-btn {
+    width: 100%;
+    background: none;
+    border: none;
+    color: #0000ef;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 30px 0;
+    font-size: 20px;
+    letter-spacing: 2px;
+    font-family: "Space Mono", monospace;
+    cursor: pointer;
+}
+
+.plus {
+    font-size: 22px;
+    opacity: 0.8;
+    color: #0000ef;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 40px 0;
+    font-family: "Noto Sans JP", sans-serif;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(0, 0, 239, 0.4);
+    color: #0000ef;
+    padding: 12px 0;
+    font-size: 18px;
+    letter-spacing: 1px;
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-bottom: 2px solid #0000ef;
+}
+
+.contact-form textarea {
+    resize: none;
+    min-height: 80px !important;
+    height: 80px !important;
+}
+
+.contact-form button {
+    background: none;
+    border: none;
+    color: #0000ef;
+    font-size: 18px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    width: fit-content;
+    padding: 10px 0;
+    font-family: "Space Mono", monospace;
+    position: relative;
+}
+
+.contact-form button::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0%;
+    height: 1px;
+    background: #0000ef;
+    transition: 0.3s ease;
+}
+
+.contact-form button:hover::after {
+    width: 100%;
+}
+
+/* アコーディオンかいへいに関して */
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0, 1, 0, 1);
+}
+
+.accordion-content.open {
+    max-height: 1000px;
+    transition: max-height 0.8s ease-in-out;
+}
+
+.accordion-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 20px;
+}
+
+.accordion {
+    border-bottom: 1px solid rgba(0, 0, 239, 0.2);
+    border-top: none;
+    border-bottom: none;
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0, 1, 0, 1);
+}
+
+.accordion-content.open {
+    max-height: 1000px;
+    transition: max-height 0.8s ease-in-out;
+}
+
+.accordion-btn {
+    width: 100%;
+    padding: 30px 40px;
+    border: 2px solid #0000ef;
+    background: transparent;
+    color: #0000ef;
+    font-size: 24px;
+    letter-spacing: 4px;
+    font-family: "Space Mono", monospace;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.accordion-btn:hover {
+    background-color: #0000ef;
+    color: #b7b6b6;
+    border-color: #0000ef;
+}
+
+.plus {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: inherit;
+    margin-left: auto;
+}
+
+.accordion-content {
+    padding: 0;
+}
+
+.instagram-content {
+    padding: 40px 0;
+    font-family: "Noto Sans JP", sans-serif !important;
+    color: #0000ef !important;
+}
+
+.insta-text {
+    font-size: 18px !important;
+    margin-bottom: 24px !important;
+    letter-spacing: 0.05em !important;
+    color: #0000ef !important;
+}
+
+.insta-link {
+    display: inline-block !important;
+    color: #0000ef !important;
+    font-size: 24px !important;
+    font-family: "Space Mono", monospace !important;
+    text-decoration: none !important;
+    position: relative !important;
+    padding: 5px 0 !important;
+}
+
+.insta-link:hover::after {
+    transform: scaleX(1);
+}
+
+.about-title,
+.works-title {
+    font-size: clamp(120px, 25vw, 350px);
+}
+
+.contact-title {
+    font-size: clamp(120px, 20vw, 320px);
+}
+
+
+
+
+/* ふったー */
+
+.minimal-footer {
+    margin-top: auto !important;
+    width: 100% !important;
+    background-color: #0000ef;
+    padding: 0.69vw 1% !important;
+    position: relative !important;
+    z-index: 999 !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    border-top: 0.07vw solid #0000ef !important;
+    font-family: "Space Mono", monospace !important;
+}
+
+.copyright {
+    font-size: 0.9vw !important;
+    letter-spacing: 0.07vw !important;
+    color: #ffffff !important;
+    opacity: 0.9 !important;
+    margin: 0 !important;
+}
+
+.copyright .gamelink {
+    color: #ffffff !important;
+    text-decoration: none !important;
+    opacity: 1 !important;
+}
+
+.back-to-top {
+    font-size: 0.9vw !important;
+    letter-spacing: 0.14vw !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    position: relative !important;
+    opacity: 0.9 !important;
+    transition: opacity 0.3s ease !important;
+}
+
+.back-to-top:hover {
+    opacity: 1 !important;
+}
+
+.back-to-top::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    bottom: -0.14vw !important;
+    width: 0% !important;
+    height: 0.07vw !important;
+    background: #ffffff !important;
+    transition: width 0.3s ease !important;
+}
+
+.back-to-top:hover::after {
+    width: 100% !important;
+}
+
+/* 手書き風円に関して */
+.hand-drawn-fixed-svg {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    pointer-events: none !important;
+    z-index: 9999 !important;
+}
+
+/* 手書き線の太さ・質感 */
+.hand-drawn-path {
+    fill: none !important;
+    stroke: #ffffff !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+    filter: drop-shadow(0px 0px 0.5px rgba(255, 255, 255, 0.9)) !important;
+}
+
+.hero a,
+.hero a:link,
+.hero a:visited,
+.hero a:hover,
+.hero a:active {
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+/* レイアウトを壊さない透明固定キャンバス */
+.hand-drawn-fixed-svg {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    pointer-events: none !important;
+    z-index: 9999 !important;
+}
+
+/* 鉛筆描画の質感 */
+.hand-drawn-path {
+    fill: none !important;
+    stroke: #ffffff !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+    opacity: 0.85 !important;
+    filter: url(#pencil-texture) !important;
+}
+
+.hero a,
+.hero a:link,
+.hero a:visited,
+.hero a:hover,
+.hero a:active {
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+.hand-drawn-fixed-svg {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    pointer-events: none !important;
+    z-index: 9999 !important;
+}
+
+.hand-drawn-path {
+    fill: none !important;
+    stroke: #ffffff !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+    opacity: 0.85 !important;
+    filter: url(#pencil-texture) !important;
+}
+
+.glitch-text-active {
+    display: inline-block !important;
+    animation: text-vibrate 0.1s infinite linear !important;
+    text-shadow: 3px 0px #ff0000, -3px 0px #00ff00 !important;
+}
+
+@keyframes bg-destroyer {
+    0% { background-color: #0000ff !important; }
+    25% { background-color: #000000 !important; }
+    50% { background-color: #ffffff !important; }
+    75% { background-color: #0000ff !important; }
+    100% { background-color: #111111 !important; }
+}
+
+@keyframes text-vibrate {
+    0% { transform: translate(0, 0) skew(0deg); }
+    20% { transform: translate(-3px, 2px) skew(4deg); }
+    40% { transform: translate(3px, -1px) skew(-4deg); }
+    60% { transform: translate(-2px, -2px) skew(2deg); }
+    80% { transform: translate(2px, 3px) skew(-2deg); }
+    100% { transform: translate(0, 0) skew(0deg); }
+}
+
+#contact {
+    scroll-margin-top: -20px;
+}
+
+#works {
+    scroll-margin-top: 5px;
+}
+
+#about {
+    scroll-margin-top: -10px;
+}
+
+.accordion-wrapper {
+    display: flex;
+    flex-direction: row;
+    gap: 60px;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.accordion {
+    width: 50%;
+}
+
+
+
+.contact-form {
+    gap: 0;
+    padding: 0;
+}
+
+.contact-form input,
+.contact-form textarea {
+    border-bottom: 2px solid #0000ef;
+    padding: 20px;
+    font-size: 16px;
+    background: transparent;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: rgba(0, 0, 239, 0.5);
+}
+
+.contact-form button {
+    width: 100%;
+    padding: 20px;
+    border-top: 2px solid #0000ef;
+    text-align: left;
+}
+
+.instagram-content {
+    padding: 0;
+}
+
+.insta-text {
+    padding: 20px;
+    border-bottom: 2px solid #0000ef;
+    margin: 0;
+}
+
+.insta-link {
+    display: block;
+    padding: 20px;
+    font-size: 18px;
+    position: relative;
+    text-decoration: none;
+}
+
+.insta-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background-color: #0000ef;
+
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.gamelink,
+.gamelink:visited,
+.gamelink:hover,
+.gamelink:active {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+
+/* タイピングのcss */
+.about-text h2 span,
+.about-text p span {
+    display: inline;
+    color: #0000ef;
+    background-color: transparent;
+    line-height: 1.8;
+    word-break: break-all;
+    white-space: normal;
+}
+
+.about-text h2,
+.about-text p {
+    margin-bottom: 24px; /* 行ごとの縦の隙間 */
+    display: block;
+}
+
+/* 選択しているみたいに */
+.about-text .typing-active {
+    display: inline;
+    color: #0000ef;
+    font-weight: normal;
+    background-color: #cce6ff;
+    border-bottom: none;
+    padding: 2px 1px;
+    margin: 0 1px;
+}
+
+.about-text .just-fixed {
+    display: inline;
+    animation: none;
+    color: inherit;
+}
+
+/* タイピングの時のアニメ */
+.about-text .type-cursor {
+    display: inline-block;
+    width: 1.5px;
+    height: 1.1em;
+    background-color: #0000ef;
+    margin-left: 2px;
+    vertical-align: -0.1em;
+    animation: typeBlink 0.6s steps(2) infinite;
+}
+
+@keyframes typeBlink {
+    from, to { background-color: transparent; }
+    50% { background-color: #0000ef; }
+}
+
+#top {
+    scroll-margin-top: 30px;
+}
+
+
+/* フルスク。フェイドアニメに関して */
+body {
+    overflow: hidden;
+    margin: 0;
+    height: 100vh;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+}
+
+/* 全セクションをフルスクリーンにして同じ場所に重ねる */
+.fade-section {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.8s;
+    z-index: 10;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+}
+
+/* アクティブだけを表示 */
+.fade-section.is-active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 20;
+}
+
+
+/* 1. アニメーションさせたい要素の初期 */
+.works-title,
+.works-desc,
+.works-line,
+.works-category a,
+.view-all,
+.work-card,
+.scrollbar,
+.about-title,
+.about-desc,
+.about-line,
+.about-sub,
+.about-text h2,
+.about-text p,
+.contact-title,
+.contact-desc,
+.contact-line {
+    opacity: 0;
+    transform: translate3d(0, 40px, 0);
+    will-change: transform, opacity;
+    transition: opacity 0.9s cubic-bezier(0.25, 1, 0.5, 1), transform 0.9s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* 2. JSで「.is-visible」が付与されたら発動 */
+.is-visible {
+    opacity: 1 !important;
+    transform: translate3d(0, 0, 0) !important;
+}
+
+.about-container {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 60px; /* テキストと写真の間のすき間 */
+    width: 100%;
+    max-width: 1200px;
+    margin: 40px auto 0;
+}
+
+.about-text {
+    flex: 1;
+}
+
+
+/* --- About写真のかたむき --- */
+.about-image img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    transition: box-shadow 0.3s ease;
+    transform-origin: center;
+}
+
+
+.fade-section {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.fade-section::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* --- About写真：初期状態（非表示） --- */
+.about-image {
+    flex: 1;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    perspective: 1000px;
+    margin-top: 550px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.4s ease, visibility 0.4s ease, box-shadow 0.3s ease;
+}
+
+/* クラスがついた時の処理 */
+.about-image.is-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto; /* クリックやホバーを有効化 */
+}
+
+.about-image.is-active img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    transition: box-shadow 0.3s ease;
+}
+
+
+/* CONTACT タイトルのアニメに関して */
+.contact-title {
+    opacity: 0;
+    filter: letter-spacing(10px);
+    transition: opacity 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* 2. MAILとINSTAGRAMのボタン */
+.accordion-btn {
+    opacity: 0;
+    transform: translateY(100%); /* 下に隠しておく */
+    transition: opacity 1.2s cubic-bezier(0.76, 0, 0.24, 1), transform 1.2s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* 画面に入ったとき */
+.is-visible.contact-title {
+    opacity: 1;
+}
+
+.is-visible.accordion-btn,
+.is-visible .accordion-btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 2つのボタン登場時の速度感 */
+.accordion-wrapper .accordion:nth-child(1) .accordion-btn { transition-delay: 0.3s; }
+.accordion-wrapper .accordion:nth-child(2) .accordion-btn { transition-delay: 0.3s; }
+
+
+.works-desc,
+.about-desc,
+.contact-desc {
+    white-space: nowrap !important; /* 横一行にする */
+}
+
+
+/* 過疎る音字に出てくる落書き画像 */
+.about-image .overlay-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 120%;
+    height: 120%;
+    object-fit: cover;
+    mix-blend-mode: normal;
+    filter: contrast(1.3) brightness(1.2) saturate(1.8);
+    clip-path: inset(0 100% 0 0);
+    pointer-events: none;
+}
+
+/* カーソルが載った時の処理 */
+.about-container .about-image.is-active:hover .overlay-img {
+    /* 書いてるみたいなアニメ */
+    animation: hand-drawn-write 1.0s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes hand-drawn-write {
+    0% {
+        clip-path: inset(0 100% 0 0); /* 完全に隠れている */
+    }
+    100% {
+        clip-path: inset(0 0 0 0); /* 全て表示される */
+    }
+}
+
+
+.works-desc {
+    font-size: 2.57vw; /* 37pxからvw換算 */
+    margin-left: -5.5%;
+    white-space: nowrap !important;
+}
+
+
+@media (max-width: 1439px) {
+  .accordion-wrapper {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 4.17vw !important;
+    align-items: flex-start !important;
+    width: 100% !important;
+  }
+
+  .accordion {
+    width: 50% !important;
+  }
+
+  .accordion-btn {
+    width: 100% !important;
+    border: 0.14vw solid #0000ef !important;
+    padding: 2.08vw 2.78vw !important;
+    font-size: 1.67vw !important;
+    letter-spacing: 0.28vw !important;
+  }
+
+  .plus {
+    font-size: 1.53vw !important;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    border-bottom: 0.14vw solid #0000ef !important;
+    padding: 1.39vw !important;
+    font-size: 1.11vw !important;
+  }
+
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+    border-bottom-width: 0.21vw !important;
+  }
+
+  .contact-form textarea {
+    min-height: 5.56vw !important;
+    height: 5.56vw !important;
+  }
+
+  .contact-form button {
+    padding: 1.39vw !important;
+    border-top: 0.14vw solid #0000ef !important;
+    font-size: 1.25vw !important;
+    letter-spacing: 0.21vw !important;
+  }
+
+  .insta-text {
+    padding: 1.39vw !important;
+    border-bottom: 0.14vw solid #0000ef !important;
+    font-size: 1.25vw !important;
+  }
+
+  .insta-link {
+    padding: 1.39vw !important;
+    font-size: 1.25vw !important;
+  }
+
+  .insta-link::after {
+    height: 0.07vw !important;
+  }
+
+  .accordion-content.open {
+    max-height: 70vw !important;
+  }
+}
+
+
+@media (max-width: 1439px) {
+  .accordion-wrapper {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 4.17vw !important;
+    align-items: flex-start !important;
+    width: 100% !important;
+  }
+  .accordion {
+    width: 50% !important;
+  }
+  .accordion-btn {
+    width: 100% !important;
+    border: 0.14vw solid #0000ef !important;
+    padding: 2.08vw 2.78vw !important;
+    font-size: 1.67vw !important;
+    letter-spacing: 0.28vw !important;
+  }
+  .plus {
+    font-size: 1.53vw !important;
+  }
+  .contact-form input,
+  .contact-form textarea {
+    border-bottom: 0.14vw solid #0000ef !important;
+    padding: 1.39vw !important;
+    font-size: 1.11vw !important;
+  }
+  .insta-text,
+  .insta-link {
+    padding: 1.39vw !important;
+    font-size: 1.25vw !important;
+  }
+}
+
+@media (max-width: 767px) {
+  /* ── 1. フルスクリーン・フェイド構造（1画面固定の基盤のみ維持） ── */
+  html, body {
+    height: 100vh !important;
+    height: 100dvh !important;
+    overflow: hidden !important;
+  }
+
+  .fade-section {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    overflow: hidden !important;
+    z-index: 10 !important;
+    -ms-overflow-style: none !important;
+    scrollbar-width: none !important;
+  }
+  .fade-section::-webkit-scrollbar {
+    display: none !important;
+  }
+  .fade-section.is-active {
+    z-index: 20 !important;
+  }
+
+  /* ── 2. 作品（Works）エリア：指で滑らかにスワイプできる横スライダー ── */
+  .works-section {
+    min-height: 100% !important;
+    height: 100% !important;
+    padding: 18vw 4% 0 !important;
+    background-size: 40px 40px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    box-sizing: border-box !important;
+  }
+  .about-title, .works-title, .contact-title {
+    font-size: 14vw !important;
+    margin-top: 2vw !important;
+  }
+  .works-desc, .about-desc, .contact-desc {
+    font-size: 3.8vw !important;
+    margin-left: 0 !important;
+  }
+  .works-title-wrap, .about-title-wrap, .contact-title-wrap {
+    flex-direction: row !important;
+    align-items: flex-end !important;
+    gap: 3vw !important;
+  }
+  .works-line, .about-line, .contact-line {
+    margin: 3vw 0 !important;
+  }
+
+  /* カテゴリーボタンの横スクロール化 */
+  .works-category {
+    height: auto !important;
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 2vw !important;
+    margin-top: 2vw !important;
+    margin-bottom: 4vw !important;
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
+    width: 100% !important;
+    white-space: nowrap !important;
+  }
+  .works-category::-webkit-scrollbar { display: none !important; }
+
+  .about-gra, .about-book, .about-photo, .about-anime {
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+    font-size: 3.8vw !important;
+    padding: 1.5vw 3.5vw !important;
+    border: 1px solid #0000ef !important;
+    display: inline-block !important;
+    flex-grow: 0 !important;
+  }
+
+  .view-all-container {
+    margin-top: 0 !important;
+    justify-content: flex-end !important;
+    padding: 2vw 0 !important;
+  }
+  .view-all {
+    padding: 1.5vw 3.5vw !important;
+    font-size: 3.8vw !important;
+    border-width: 0.2vw !important;
+  }
+
+  /* 作品カードスライダー */
+  .works-slider {
+    flex-direction: row !important;
+    gap: 4vw !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    width: 100% !important;
+    display: flex !important;
+    align-items: flex-start !important;
+  }
+  .works-slider::-webkit-scrollbar { display: none !important; }
+
+  .work-card {
+    width: 60vw !important;
+    min-width: 60vw !important;
+  }
+  .work-card:last-child {
+    margin-right: 50vw !important;
+  }
+
+  .scrollbar {
+    display: block !important;
+    width: 100% !important;
+    height: 5px !important;
+    margin-top: 5vw !important;
+  }
+
+
+  .about {
+    position: relative !important;
+    width: 100% !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    padding: 18vw 4% 0 !important;
+    box-sizing: border-box !important;
+    background-size: 40px 40px !important;
+  }
+  .about-container {
+    flex-direction: column !important;
+    gap: 4vw !important;
+    margin-top: 2vw !important;
+  }
+  .about-text {
+    margin-top: 0 !important;
+    transform: translateY(0) !important;
+  }
+  .about-text h2 {
+    font-size: 6vw !important;
+    margin-bottom: 3vw !important;
+  }
+  .about-text p {
+    font-size: 4vw !important;
+    line-height: 1.6 !important;
+  }
+
+  .about-image {
+    width: 100% !important;
+    max-width: 200px !important;
+    margin: 0 auto !important;
+    margin-top: 2vw !important;
+  }
+
+
+  .contact-section {
+    min-height: 100% !important;
+    height: 100% !important;
+    padding: 18vw 0 0 0 !important;
+    box-sizing: border-box !important;
+  }
+  .contact-wrapper {
+    padding: 0 4% !important;
+  }
+  .accordion-wrapper {
+    flex-direction: column !important;
+    gap: 3vw !important;
+  }
+  .accordion {
+    width: 100% !important;
+  }
+  .accordion-btn {
+    padding: 4vw 5vw !important;
+    font-size: 4.2vw !important;
+    border-width: 0.3vw !important;
+  }
+  .plus {
+    font-size: 4.5vw !important;
+  }
+
+  .accordion-content,
+  .contact-form,
+  .instagram-content {
+    overflow: hidden !important;
+  }
+
+  .contact-form input, .contact-form textarea {
+    padding: 3vw !important;
+    font-size: 4vw !important;
+  }
+  .contact-form textarea {
+    min-height: 70px !important;
+    height: 70px !important;
+  }
+  .contact-form button {
+    padding: 4vw !important;
+    font-size: 4.2vw !important;
+  }
+
+  .insta-text, .insta-link {
+    padding: 4vw !important;
+    font-size: 4vw !important;
+  }
+}
+
+/* アバウトなび */
+
+/* コンテナ */
+.about-nav-container {
+    position: relative;
+    width: 100%;
+    height: 3.67vw;
+    margin-top: 1vw;
+    margin-bottom: 2vw;
+}
+
+/* ボタンの基本スタイル */
+.about-nav-btn {
+    position: absolute;
+    font-family: "Space Mono", monospace;
+    font-size: 1.13vw;
+    font-weight: normal !important; /* 💡 文字の太さは常に一定 */
+    color: #0000ef;
+    background: transparent;
+    border: 1px solid transparent;
+    cursor: pointer;
+    padding: 0.1vw 0.5vw;
+    white-space: nowrap;
+    opacity: 1 !important;
+    text-decoration: none !important;
+    transition: all 0.3s ease;
+    line-height: 1.2;
+}
+
+/* カーソル青ハイライト */
+.about-nav-btn:hover {
+    background-color: #0000ef;
+    color: #ffffff;
+    border-color: #0000ef;
+    opacity: 1 !important;
+    text-decoration: none !important;
+}
+
+/* 選択中（アクティブ）の項目スタイル：見た目の変化なし */
+.about-nav-btn.active {
+    background: transparent;
+    color: #0000ef;
+    border-color: transparent;
+    font-weight: normal !important;
+    opacity: 1 !important;
+    text-decoration: none !important;
+}
+
+/* 配置 */
+.about-nav-btn:nth-child(1) { top: -1vw; left: 6vw; }
+.about-nav-btn:nth-child(2) { top: 0vw; left: 14.5vw; }
+.about-nav-btn:nth-child(3) { top: 1.3vw;  left: 20vw; }
+.about-nav-btn:nth-child(4) { top: 3vw;  left: 35vw; }
+
+@media (max-width: 767px) {
+    .about-nav-container {
+        height: 120px;
+    }
+    .about-nav-btn {
+        font-size: 12px;
+    }
+    .about-nav-btn:nth-child(1) { top: 0px; left: 0px; }
+    .about-nav-btn:nth-child(2) { top: 25px; left: 20px; }
+    .about-nav-btn:nth-child(3) { top: 50px; left: 40px; }
+    .about-nav-btn:nth-child(4) { top: 75px; left: 60px; }
+    .about-nav-btn:nth-child(5) { top: 100px; left: 80px; }
+}
+/* ==========================================================================
+   スマホ用：レスポンシブ統合レイアウト（ヘッダー微拡大＆位置最適化版）
+   ========================================================================== */
+@media screen and (max-width: 767px) {
+
+  /* --------------------------------------------------
+     円描画の向こう
+     -------------------------------------------------- */
+  .circle,
+  .hover-circle,
+  .hand-drawn-circle,
+  #cursor-circle,
+  canvas.circle-canvas {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  /* 不要な疑似要素（円SVG等）の完全遮断 */
+  header *::before,
+  header *::after,
+  .hero-content *::before,
+  .hero-content *::after {
+    content: none !important;
+    display: none !important;
+    background-image: none !important;
+  }
+
+  header {
+    position: fixed !important;
+    top: 0 !important;
+    bottom: auto !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    padding: 12px 20px !important;
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    background: rgba(0, 0, 239, 0.95) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    z-index: 9999 !important;
+    box-sizing: border-box !important;
+    transition: all 0.3s ease !important;
+    color: #ffffff !important;
+  }
+
+  header .logo-link {
+    display: flex !important;
+    gap: 8px !important;
+    align-items: center !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+  }
+
+  header .logo {
+    width: 22px !important;
+    height: 22px !important;
+  }
+
+  header .logojp {
+    font-size: 11px !important;
+    color: #ffffff !important;
+  }
+
+  header nav {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 12px !important;
+    margin: 0 !important;
+  }
+
+  header .nav-item {
+    font-size: 12px !important;
+    min-width: auto !important;
+    height: auto !important;
+    position: relative !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+  }
+
+  header .nav-en {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    color: #ffffff !important;
+  }
+
+  header .nav-jp {
+    display: none !important;
+  }
+
+
+/* レスポンシブヒーローと位置 */
+  .hero {
+    height: 100vh !important;
+    height: 100dvh !important;
+    width: 100% !important;
+    overflow: hidden !important;
+    position: relative !important;
+  }
+
+  .hero-content {
+    position: relative !important;
+    width: 100% !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+
+  .scroll-guide,
+  .scroll-jp {
+    display: none !important;
+  }
+
+
+  .hero-copy {
+    position: absolute !important;
+    top: 0.3vh;
+    left: 1vw;
+    font-size: clamp(26px, 12vw, 77px) !important;
+    font-weight: 700;
+    transform: scale(0.73, 2.7);
+    transform-origin: left top;
+    white-space: nowrap !important;
+    z-index: 2;
+  }
+
+
+  .first-name {
+    position: absolute !important;
+    top: 13.5vh;
+    left: 2vw;
+    font-size: clamp(75px, 29vw, 140px) !important;
+    font-weight: 900;
+    line-height: 0.85;
+    transform: scale(1, 1.5);
+    transform-origin: left top;
+    z-index: 2;
+  }
+
+
+  .graphic-jp {
+    position: absolute !important;
+    top: 17.5vh;
+    right: 0vw;
+    font-size: clamp(10px, 3.2vw, 15px) !important;
+    z-index: 3;
+  }
+  .last-name {
+    position: absolute !important;
+    top: 33vh;
+    right: 2vw;
+    font-size: clamp(65px, 29vw, 145px) !important;
+    font-weight: 900;
+    line-height: 0.85;
+    transform: scale(0.9, 1.5);
+    transform-origin: right top;
+    z-index: 2;
+  }
+
+  .hero-jp {
+    position: absolute !important;
+    top: 42.5vh;
+    left: 0vw;
+    font-size: clamp(15px, 6.2vw, 24px) !important;
+    font-weight: 400;
+    white-space: nowrap !important;
+    z-index: 2;
+  }
+
+
+  .hero-jp mark,
+  .hero-jp .highlight,
+  mark,
+  .highlight {
+    background-color: #ffff00 !important;
+    color: #000000 !important;
+    mix-blend-mode: normal !important;
+    filter: none !important;
+    padding: 0 4px !important;
+    display: inline-block !important;
+    line-height: 1.1 !important;
+  }
+
+  /* ④ (What am I??) */
+  .what-am-i {
+    position: absolute !important;
+    top: 45.5vh;
+    left: 25vw;
+    font-size: clamp(10px, 3.8vw, 16px) !important;
+    z-index: 2;
+  }
+
+
+
+  .book-design,
+  .graphic-design,
+  .photography,
+  .animation,
+  .photo-jp,
+  .movie-jp,
+  .book-jp,
+  .task-jp,
+  .about-jp {
+    position: absolute !important;
+    white-space: nowrap !important;
+    z-index: 2;
+  }
+
+  .graphic-design  { top: 36vh;   right: 49vw; font-size: clamp(10px, 3.8vw, 16px) !important; }
+  .photo-jp        { top: 39vh;   right: 75vw; font-size: clamp(10px, 3.8vw, 16px) !important; }
+  .movie-jp        { top: 36vh;   right: 77vw; font-size: clamp(10px, 3.8vw, 16px) !important; }
+  .book-jp         { top: 40vh;   right: 50vw; font-size: clamp(10px, 3.8vw, 16px) !important; }
+  .about-jp        { top: 42vh;   left: 18vw;  font-size: clamp(10px, 3.8vw, 16px) !important; }
+
+  .task-jp,
+  .book-design,
+  .photography,
+  .animation {
+    display: none !important;
+  }
+
+
+  header.is-hero-bottom {
+    top: auto !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 38vh !important;
+    max-height: 285px !important;
+    padding: 0 20px 16px 20px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-sizing: border-box !important;
+    z-index: 9999 !important;
+  }
+
+  header.is-hero-bottom .logo-link {
+    width: 100% !important;
+    padding: 8px 0 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.3) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3) !important;
+    margin-bottom: 6px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+  }
+
+  header.is-hero-bottom .logo {
+    width: 22px !important;
+    height: 22px !important;
+  }
+
+  header.is-hero-bottom .logojp {
+    font-size: 12px !important;
+    letter-spacing: 0.05em !important;
+    color: #ffffff !important;
+  }
+
+  header.is-hero-bottom nav {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 0 !important;
+  }
+
+  header.is-hero-bottom .nav-item {
+    width: 100% !important;
+    height: auto !important;
+    padding: 8px 0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    text-decoration: none !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+
+  header.is-hero-bottom .nav-en {
+    font-size: clamp(18px, 5.2vw, 23px) !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  header.is-hero-bottom .nav-jp {
+    display: inline-block !important;
+    font-size: clamp(11px, 3.2vw, 14px) !important;
+    color: rgba(255, 255, 255, 0.7) !important;
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+  }
+}
+/* アバウト修正 */
+#about.fade-section {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100vh !important;
+  background-color: #d9d9d9 !important; /* bodyの青色を覆い隠す背景 */
+  background-image:
+    linear-gradient(rgba(0,0,0,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.06) 1px, transparent 1px) !important;
+  background-size: 40px 40px !important;
+  box-sizing: border-box !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+
+#about.fade-section.is-active {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  z-index: 5 !important;
+}
+
+#about .about,
+#about .about-container,
+#about .about-text,
+#about .about-sub {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+/* 4. スマホ画面（768px以下）でのレイアウト崩れ・文字潰れを防止 */
+@media (max-width: 768px) {
+  #about.fade-section {
+    padding: 80px 20px 60px !important; /* ヘッダーと被らない位置調整 */
+  }
+
+  #about .about-title {
+    font-size: clamp(36px, 10vw, 54px) !important; /* 巨大文字の画面外はみ出しを防止 */
+    line-height: 1.1 !important;
+  }
+
+  #about .about-container {
+    display: flex !important;
+    flex-direction: column !important; /* 縦並びにして画面幅に収める */
+    width: 100% !important;
+    margin-top: 20px !important;
+  }
+
+  #about .about-text {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  #about .about-image {
+    margin-top: 24px !important;
+    max-width: 220px !important;
+    width: 100% !important;
+  }
+}
+
+
+#about .about-image {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity 0.5s ease, visibility 0.5s ease !important;
+}
+
+/* 2. JSで「is-active」クラスが付いた時だけ表示 */
+#about .about-image.is-active {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+
+
+/* ==========================================================================
+   【スマホ専用】WORKSカテゴリメニュー表示 ＆ WORKS縦スクロール解禁
+   ========================================================================== */
+@media (max-width: 768px) {
+
+  /* 1. WORKSセクション本体：縦スクロール可能にする */
+  #works,
+  #works.fade-section,
+  .works-section {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100vh !important;
+    min-height: 100vh !important;
+    overflow-y: auto !important; /* 縦スクロール解禁 */
+    -webkit-overflow-scrolling: touch !important;
+    padding: 80px 5% 60px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 2. カテゴリメニュー（スマホ用ボタン */
+  .works-category {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    height: auto !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    margin: 20px 0 15px !important;
+    width: 100% !important;
+  }
+
+  .about-gra,
+  .about-book,
+  .about-photo,
+  .about-anime {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    font-size: 1px !important;
+    padding: 6px 12px !important;
+    transform: scale(0.6, 1);
+    border: 1px solid #0000ef !important;
+    border-radius: 4px !important;
+    background: transparent !important;
+    color: #0000ef !important;
+    display: inline-block !important;
+    white-space: nowrap !important;
+  }
+
+  /* 縦ならびの作品 */
+  .works-slider {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 24px !important;
+    width: 100% !important;
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+    margin-bottom: 30px !important;
+  }
+
+  .work-card {
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    margin-right: 0 !important;
+  }
+
+  /* スクロールバーを非表示にする */
+  .scrollbar,
+  .scrollbar-thumb {
+    display: none !important;
+  }
+}
+
+/* スマホようにレイアウト */
+@media (max-width: 768px) {
+
+  /* スマホじは縦にスクロー流できるちょいにする */
+  #works,
+  #works.fade-section,
+  .works-section {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100vh !important;
+    min-height: 100vh !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding-top: 140px !important; /* スマホで右上のボタンと作品が被らない余白 */
+    padding-bottom: 60px !important;
+    box-sizing: border-box !important;
+  }
+
+/* スマホじに作品ボタンを右上に配置する */
+  .view-all-container {
+    position: absolute !important;
+    top: 65px !important;
+    right: 4% !important;
+    width: auto !important;
+    margin-top: 0 !important;
+    padding: 0 !important;
+    z-index: 20 !important;
+  }
+
+  .view-all {
+    font-size: 11px !important;
+    padding: 4px 10px !important;
+    border-width: 1.5px !important;
+  }
+
+/* スマホレイアウトじにグラフィックボタンを右上にする */
+  .works-category {
+    position: absolute !important;
+    top: 100px !important;
+    right: 4% !important;
+    left: auto !important;
+    height: auto !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-end !important;
+    gap: 4px 6px !important;
+    z-index: 20 !important;
+    width: auto !important;
+    max-width: 80% !important;
+    margin: 0 !important;
+  }
+
+  .about-gra,
+  .about-book,
+  .about-photo,
+  .about-anime,
+  .works-category a {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    font-size: 9.5px !important;
+    padding: 2px 6px !important;
+    border: 1px solid rgba(0, 0, 239, 0.4) !important;
+    border-radius: 3px !important;
+    background: transparent !important;
+    white-space: nowrap !important;
+  }
+
+  /* 4. スマホ時のみ作品カードを1カラム縦並び化 */
+  .works-slider {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 24px !important;
+    width: 100% !important;
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+  }
+
+  .work-card {
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    margin-right: 0 !important;
+  }
+
+  /* 5. スマホ時のみカスタムスクロールバーを非表示 */
+  .scrollbar,
+  .scrollbar-thumb {
+    display: none !important;
+  }
+
+  /* 6. スマホ時のみフッターを中央縦並び調整（青背景・白文字保持） */
+  footer,
+  .footer,
+  .minimal-footer {
+    padding: 24px 20px !important;
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: 12px !important;
+  }
+}
+
+/* ==========================================================================
+   【スマホ専用】項目ボタン（graphic等）を絶対に折返さず「横一列」に納める
+   ========================================================================== */
+@media (max-width: 768px) {
+
+  /* 1. コンテナを折り返し禁止（nowrap）にし、右寄せ横一列で配置 */
+  .works-category {
+    position: absolute !important;
+    top: 100px !important;
+    right: 4% !important;
+    left: auto !important;
+    height: auto !important;
+    display: flex !important;
+    flex-wrap: nowrap !important; /* ★絶対に改行させず横一列を強制 */
+    justify-content: flex-end !important;
+    align-items: center !important;
+    gap: 4px !important;           /* ボタン同士の横すき間 */
+    z-index: 20 !important;
+    width: auto !important;
+    max-width: 92% !important;     /* 画面からはみ出さない上限 */
+    margin: 0 !important;
+  }
+
+  /* 2. 横一列に納めるためのボタンサイズ・余白調整 */
+  .about-gra,
+  .about-book,
+  .about-photo,
+  .about-anime,
+  .works-category a {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    font-size: clamp(9px, 2.6vw, 10px) !important; /* 画面幅に応じて自動で綺麗に収まる可変サイズ */
+    padding: 3px 6px !important;                  /* 縦横のパディング */
+    border: 1px solid #0000ef !important;
+    border-radius: 0px !important;                 /* 青い四角 */
+    background: transparent !important;
+    color: #0000ef !important;
+    white-space: nowrap !important;                /* 文字の途中で改行させない */
+    transition: all 0.2s ease !important;
+  }
+
+  /* 3. ホバー・タップ（タッチ）時の青四角＋白文字の演出 */
+  .about-gra:hover,
+  .about-book:hover,
+  .about-photo:hover,
+  .about-anime:hover,
+  .works-category a:hover,
+  .about-gra:active,
+  .about-book:active,
+  .about-photo:active,
+  .about-anime:active,
+  .works-category a:active {
+    background-color: #0000ef !important; /* 青い四角背景 */
+    color: #ffffff !important;             /* 文字色：白 */
+    border-color: #0000ef !important;
+  }
+}
+
+@media (max-width: 768px) {
+
+  /* 0. CONTACTセクションのスクロール＆フレキシブル構造 */
+  .contact-section,
+  #contact {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 100dvh !important;      /* 基本は画面1枚分 */
+    height: auto !important;            /* アコーディオン展開時に高さを自動伸長 */
+    max-height: none !important;
+    overflow-y: auto !important;         /* ★両方開いて溢れた場合にスクロールを有効化 */
+    overscroll-behavior-y: contain !important;
+    -webkit-overflow-scrolling: touch !important; /* iOSでの滑らかなスクロール */
+    box-sizing: border-box !important;
+    padding-top: 40px !important;
+    padding-bottom: 0 !important;
+  }
+
+  /* CONTACTラッパー：通常時は縦中央寄り、コンテンツ増大時は上から自然に配置 */
+  .contact-wrapper {
+    flex: 1 0 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important; /* 上切れ防止のためflex-startへ */
+    margin-top: auto !important;            /* 画面に収まる時は中央寄せ */
+    margin-bottom: auto !important;
+    width: 100% !important;
+  }
+
+
+  /* 1. フッターを確実に最下部にピタッと固定 */
+  footer,
+  .minimal-footer,
+  .site-footer {
+    margin-top: auto !important;            /* コンテンツ末尾の最下部に自動着地 */
+    margin-bottom: 0 !important;
+    flex-shrink: 0 !important;
+    width: 100% !important;
+    padding-top: 25px !important;
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom)) !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+  }
+
+  footer .footer-inner,
+  footer .footer-content,
+  .footer-container,
+  .minimal-footer {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+  }
+
+  footer p,
+  footer a,
+  .copyright,
+  .back-to-top {
+    font-size: 12px !important;
+    line-height: 1.6 !important;
+    margin: 0 !important;
+  }
+
+
+  /* 2. 「こんにちは」の直下の青線を消去 ＆ 本文とサイズ・太さを統一 */
+  html body .about-text h2,
+  html body .about-text h2 *,
+  html body #about .about-text h2,
+  html body #about .about-text h2 * {
+    font-size: 18px !important;
+    font-weight: 300 !important;
+    border: none !important;
+    border-bottom: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+    padding-bottom: 0 !important;
+  }
+
+  html body .about-text h2::after,
+  html body .about-text h2::before,
+  html body #about .about-text h2::after,
+  html body #about .about-text h2::before {
+    content: none !important;
+    display: none !important;
+    border: none !important;
+  }
+
+
+  /* 3. 不要なHTML元の固定ライン（二重線）を非表示 */
+  .works-line,
+  .about-line,
+  .contact-line {
+    display: none !important;
+    height: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+  }
+
+
+  /* 4. ABOUT：.about-nav-btn（および類似ボタン群）を横並び（左右2列）に配置 */
+  :has(> .about-nav-btn),
+  .about-nav-btns,
+  .about-nav-container,
+  .about-buttons,
+  .about-btn-container,
+  .about-links,
+  .about-text .btn-wrapper,
+  .about-text .button-group,
+  .about-nikki-buttons,
+  #about .btn-container {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+    margin-top: 25px !important;
+  }
+
+  .about-nav-btn,
+  .about-buttons a,
+  .about-btn-container a,
+  .about-links a,
+  .about-text .btn-wrapper a,
+  .about-text .button-group a,
+  .about-nikki-buttons a,
+  #about .btn-container a {
+    display: inline-flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex: 1 !important;
+    max-width: 200px !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+  }
+
+
+  /* 5. WORKS：さくひんと作品写真の間にゆったり空間を確保 */
+  .works-slider {
+    margin-top: 45px !important;
+  }
+
+
+  /* 6. MAIL / INSTA アコーディオンボタンの位置調整 */
+  .accordion-wrapper {
+    margin-top: 30px !important;
+    margin-bottom: 25px !important;
+  }
+
+
+  /* 7. タイトル配置（横中央揃え ＆ 縦調整） */
+  .works-title-wrap,
+  .about-title-wrap,
+  .contact-title-wrap {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    margin-top: 0 !important;
+    padding-top: 2vh !important;
+  }
+
+
+  /* 8. タイトル共通指定（PC文字幅に連動する青線 ＆ 横中央寄せ） */
+  .works-title,
+  .about-title,
+  .contact-title {
+    display: inline-block !important;
+    width: fit-content !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    border-bottom: 3px solid #0000ef !important;
+    padding-bottom: 6px !important;
+    margin-top: 0 !important;
+    margin-bottom: 15px !important;
+    white-space: nowrap !important;
+    line-height: 0.85 !important;
+    font-weight: 800 !important;
+  }
+
+
+  /* 9. スマホ時のタイトル文字サイズ（画面幅ぴったりに個別フィット） */
+  html body #site-content section .works-title,
+  html body .works-title {
+    font-size: 31vw !important;
+  }
+
+  html body #site-content section .about-title,
+  html body .about-title {
+    font-size: 32vw !important;
+  }
+
+  html body #site-content section .contact-title,
+  html body .contact-title {
+    font-size: 22.5vw !important;
+  }
+
+
+  /* 10. 一文字ごとのspanへのサイズ継承 */
+  html body #site-content section .works-title *,
+  html body #site-content section .about-title *,
+  html body #site-content section .contact-title *,
+  html body .works-title *,
+  html body .about-title *,
+  html body .contact-title * {
+    font-size: inherit !important;
+  }
+
+
+  /* 11. 元のスライド浮き上がりアニメーション（.is-visible）の連携 */
+  .works-title,
+  .about-title,
+  .contact-title {
+    opacity: 0;
+    transform: translate3d(0, 40px, 0);
+    will-change: transform, opacity;
+    transition: opacity 0.9s cubic-bezier(0.25, 1, 0.5, 1),
+                transform 0.9s cubic-bezier(0.25, 1, 0.5, 1) !important;
+  }
+
+  .works-title.is-visible,
+  .about-title.is-visible,
+  .contact-title.is-visible {
+    opacity: 1 !important;
+    transform: translate3d(0, 0, 0) !important;
+  }
+
+
+}

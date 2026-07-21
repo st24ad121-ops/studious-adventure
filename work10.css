@@ -1,0 +1,288 @@
+/* ==========================================================================
+   1. 基本スタイル / PCレイアウト
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f5f5f5;
+    color: #0000FF;
+    font-family: "MS Gothic", monospace;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.brutal-grid-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image: linear-gradient(rgba(0,0,255,0.05) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(0,0,255,0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+.back-btn-box {
+    position: fixed;
+    top: 30px;
+    left: 30px;
+    padding: 8px 16px;
+    border: 2px solid #0000FF;
+    text-decoration: none;
+    color: #0000FF;
+    font-weight: bold;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    background-color: transparent;
+    transition: all 0.2s ease;
+    z-index: 100;
+}
+
+.back-btn-box:hover {
+    background-color: #0000FF;
+    color: #FFFFFF;
+    cursor: pointer;
+}
+
+.main-layout {
+    display: grid;
+    grid-template-columns: 1fr 500px;
+    height: 100%;
+    padding: 80px 60px;
+    gap: 100px;
+    align-items: start;
+}
+
+.gallery-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    margin-top: -50px;
+    margin-left: 70px;
+}
+
+.nav-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.image-box {
+    width: 600px;
+    height: 650px;
+    border: 4px solid #0000FF;
+    padding: 25px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: transform 0.1s ease-out;
+    transform-style: preserve-3d;
+}
+
+.image-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 4rem;
+    color: #0000FF;
+    z-index: 10;
+}
+
+.nav-arrow.left { left: -80px; }
+.nav-arrow.right { right: -80px; }
+
+.thumbnail-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.thumb {
+    width: 85px;
+    height: 85px;
+    border: 3px solid #0000FF;
+    cursor: pointer;
+    opacity: 0.4;
+    object-fit: contain;
+    background-color: #fff;
+}
+
+.thumb.active {
+    opacity: 1;
+    border-width: 4px;
+}
+
+.info-section {
+    transform: scale(1.1);
+    transform-origin: top left;
+    margin-left: -40px;
+}
+
+.work-title {
+    font-family: "Yu Mincho", serif;
+    font-size: 4.5rem;
+    margin-bottom: 50px;
+    line-height: 0.9;
+}
+
+.info-content {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+    font-family: "Helvetica", monospace;
+}
+
+.label-item, .label-desc {
+    width: 450px;
+}
+
+.label-item {
+    display: flex;
+    gap: 25px;
+    font-size: 1.5rem;
+    border-bottom: 3px solid #0000FF;
+    padding-bottom: 15px;
+}
+
+.label-item span {
+    font-weight: 400;
+    width: 130px;
+    font-size: 0.9rem;
+    opacity: 0.6;
+    flex-shrink: 0;
+}
+
+.label-desc p {
+    font-size: 1.6rem;
+    line-height: 1.6;
+    font-family: "MS Gothic", monospace;
+    font-weight: 100;
+    opacity: 0.7;
+    width: 450px;
+    letter-spacing: 0.05em;
+    word-break: break-all;
+}
+
+#tilt-box {
+    transition: opacity 0.3s ease-in-out;
+    opacity: 1;
+}
+
+#tilt-box.fade {
+    opacity: 0;
+}
+
+
+/* ==========================================================================
+   2. スマートフォン用レスポンシブ設定 (767px以下)
+   ========================================================================== */
+@media (max-width: 767px) {
+    body {
+        height: auto !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+    }
+
+    .main-layout {
+        display: flex !important;
+        flex-direction: column !important;
+        padding: 80px 20px 40px !important;
+        gap: 40px !important;
+        height: auto !important;
+    }
+
+    .gallery-container {
+        margin-top: 0 !important;
+        margin-left: 0 !important;
+        width: 100% !important;
+        gap: 20px !important;
+    }
+
+    .nav-wrapper {
+        width: 100% !important;
+    }
+
+    /* 💡 青い枠（.image-box）を画像にピッタリ沿わせる設定 */
+    .image-box {
+        width: fit-content !important;
+        height: fit-content !important;
+        max-width: 100% !important;
+        padding: 0 !important;           /* 隙間（パディング）を解除 */
+        border-width: 3px !important;     /* スマホ用に枠線をすっきり調整 */
+        line-height: 0 !important;       /* 画像下の微小な隙間を解消 */
+    }
+
+    .image-box img {
+        width: auto !important;
+        height: auto !important;
+        max-width: 100% !important;
+        max-height: 50vh !important;     /* 画面高さに応じた適正サイズに制限 */
+        display: block !important;
+    }
+
+    .nav-arrow {
+        font-size: 2.5rem !important;
+    }
+    .nav-arrow.left { left: -25px !important; }
+    .nav-arrow.right { right: -25px !important; }
+
+    .thumbnail-container {
+        gap: 12px !important;
+    }
+
+    .thumb {
+        width: 60px !important;
+        height: 60px !important;
+    }
+
+    .info-section {
+        transform: none !important;
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    .work-title {
+        font-size: 2.5rem !important;
+        margin-bottom: 25px !important;
+    }
+
+    .info-content {
+        gap: 20px !important;
+    }
+
+    .label-item, .label-desc, .label-desc p {
+        width: 100% !important;
+    }
+
+    .label-item {
+        font-size: 1.1rem !important;
+        gap: 15px !important;
+        padding-bottom: 10px !important;
+    }
+
+    .label-item span {
+        width: 90px !important;
+        font-size: 0.8rem !important;
+    }
+
+    .label-desc p {
+        font-size: 1rem !important;
+    }
+}

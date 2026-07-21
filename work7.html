@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <title>WORK // 不純文学</title>
+    <link rel="stylesheet" href="work3.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="images/loglogo.png" type="image/svg+xml">
+</head>
+<body>
+    <div class="brutal-grid-bg"></div>
+
+    <!-- 戻るボタン -->
+  <a href="works.html#work7.html"class="back-btn-box">← ALL</a>
+
+    <main class="main-layout">
+        <!-- 左側：ギャラリー -->
+        <section class="gallery-container">
+            <div class="nav-wrapper">
+                <button class="nav-arrow left" onclick="changeImageByStep(-1)">＜</button>
+                <div class="image-box" id="tilt-box">
+                    <img id="main-image" src="images/hujunn.png" alt="作品画像">
+                </div>
+                <button class="nav-arrow right" onclick="changeImageByStep(1)">＞</button>
+            </div>
+
+            <div class="thumbnail-container">
+                <img src="images/hujunn.png" onclick="changeImage('images/hujunn.png', 0)" class="thumb active">
+                <img src="images/hujunnsyoki.jpeg" onclick="changeImage('images/hujunnsyoki.jpeg', 0)" class="thumb active">
+
+            </div>
+        </section>
+
+        <!-- 右側：作品解説 -->
+        <section class="info-section">
+            <h1 class="work-title">不純文学</h1>
+            <div class="info-content">
+                <div class="label-item"><span>PROJECT</span> Book design </div>
+                <div class="label-item"><span>CATEGORY</span>book</div>
+                <div class="label-item"><span>TOOL</span> Indesign</div>
+                <div class="label-desc">
+                    <span>DESCRIPTION</span>
+                    <p>1ページ１物語という特徴を持った本読み進めていくうちのどんどんと何かがおかしくなっていくようなデザインにした作品
+                    。</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const images = ['images/hujunn.png', 'images/hujunnsyoki.jpeg'];
+        let currentIndex = 0;
+
+        function changeImage(src, index) {
+            const img = document.getElementById('main-image');
+            const box = document.getElementById('tilt-box');
+            box.classList.add('fade');
+            setTimeout(() => {
+                img.src = src;
+                currentIndex = index;
+
+                if (src === "images/hujunn.png") {
+                    img.classList.add("vertical");
+                } else {
+                    img.classList.remove("vertical");
+                }
+
+                // サムネの更新
+                document.querySelectorAll('.thumb').forEach((t, i) =>
+                    t.classList.toggle('active', i === currentIndex)
+                );
+
+                // 差し替えが終わったら透明を解除
+                box.classList.remove('fade');
+
+            }, 300);
+        }
+        function changeImageByStep(step) {
+            currentIndex = (currentIndex + step + images.length) % images.length;
+            changeImage(images[currentIndex], currentIndex);
+        }
+
+        const box = document.getElementById('tilt-box');
+        box.addEventListener('mousemove', (e) => {
+            const { left, top, width, height } = box.getBoundingClientRect();
+            const x = ((e.clientX - left) / width - 0.5) * 5;
+            const y = ((e.clientY - top) / height - 0.5) * -5;
+            box.style.transform = `perspective(1000px) rotateY(${x}deg) rotateX(${y}deg)`;
+        });
+        box.addEventListener('mouseleave', () => box.style.transform = `perspective(1000px) rotateY(0deg) rotateX(0deg)`);
+
+        // キーボードの左右キーで画像切り替え
+document.addEventListener("keydown", (e) => {
+    // if (e.repeat) return;
+
+    if (e.key === "ArrowRight") {
+        changeImageByStep(1);
+    }
+
+    if (e.key === "ArrowLeft") {
+        changeImageByStep(-1);
+    }
+});
+    </script>
+</body>
+</html>
